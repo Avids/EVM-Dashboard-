@@ -7,9 +7,9 @@ body{font-family:var(--font-sans,sans-serif);color:var(--color-text-primary);bac
 .app-title{font-size:15px;font-weight:500;margin-left:8px}
 .proj-chip{font-size:12px;color:var(--color-text-secondary);margin-left:8px;background:var(--color-background-secondary);padding:2px 8px;border-radius:20px;border:0.5px solid var(--color-border-tertiary)}
 .tabs{display:flex;gap:2px;background:var(--color-background-secondary);border-radius:8px;padding:3px;margin:.75rem 1.25rem 0}
-.tab{flex:1;padding:6px 8px;font-size:13px;cursor:pointer;border:none;background:none;color:var(--color-text-secondary);border-radius:6px;transition:background .15s;text-align:center}
+.tab{flex:1;padding:5px 6px;font-size:12px;cursor:pointer;border:none;background:none;color:var(--color-text-secondary);border-radius:6px;transition:background .15s;text-align:center}
 .tab.active{background:var(--color-background-primary);color:var(--color-text-primary);font-weight:500;border:0.5px solid var(--color-border-tertiary)}
-.content{padding:1rem 1.25rem}
+.content{padding:1rem 1.25rem;position:relative}
 .card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:12px;padding:1rem 1.25rem;margin-bottom:1rem}
 .card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem}
 .card-title{font-size:14px;font-weight:500}
@@ -17,7 +17,7 @@ body{font-family:var(--font-sans,sans-serif);color:var(--color-text-primary);bac
 .metric-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-bottom:1rem}
 .metric{background:var(--color-background-secondary);border-radius:8px;padding:.625rem .875rem}
 .metric-label{font-size:11px;color:var(--color-text-secondary);margin-bottom:3px}
-.metric-value{font-size:19px;font-weight:500}
+.metric-value{font-size:18px;font-weight:500}
 .good{color:#1D9E75}.bad{color:#E24B4A}.neutral{color:var(--color-text-primary)}
 .badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:3px 10px;border-radius:20px;margin:0 4px 4px 0}
 .bdot{width:6px;height:6px;border-radius:50%}
@@ -25,14 +25,15 @@ body{font-family:var(--font-sans,sans-serif);color:var(--color-text-primary);bac
 .badge-bad{background:#FCEBEB;color:#A32D2D}.badge-bad .bdot{background:#E24B4A}
 .badge-warn{background:#FAEEDA;color:#854F0B}.badge-warn .bdot{background:#BA7517}
 table{width:100%;border-collapse:collapse;font-size:13px}
-th{text-align:left;padding:7px 8px;font-weight:500;color:var(--color-text-secondary);border-bottom:0.5px solid var(--color-border-tertiary);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
-td{padding:7px 8px;border-bottom:0.5px solid var(--color-border-tertiary)}
+th{text-align:left;padding:6px 8px;font-weight:500;color:var(--color-text-secondary);border-bottom:0.5px solid var(--color-border-tertiary);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+td{padding:6px 8px;border-bottom:0.5px solid var(--color-border-tertiary)}
 tr:last-child td{border-bottom:none}
 tr:hover td{background:var(--color-background-secondary)}
 .num{text-align:right;font-variant-numeric:tabular-nums}
 input[type=number],input[type=text],select{width:100%;padding:6px 8px;border:0.5px solid var(--color-border-secondary);border-radius:8px;font-size:13px;background:var(--color-background-primary);color:var(--color-text-primary)}
 input[type=number]:focus,input[type=text]:focus{outline:none;box-shadow:0 0 0 2px rgba(55,138,221,.3)}
 .form-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:.875rem}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:.875rem}
 .form-label{font-size:12px;color:var(--color-text-secondary);margin-bottom:4px}
 .btn{padding:6px 13px;border:0.5px solid var(--color-border-secondary);border-radius:8px;background:none;color:var(--color-text-primary);cursor:pointer;font-size:13px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .btn:hover{background:var(--color-background-secondary)}
@@ -50,26 +51,22 @@ input[type=number]:focus,input[type=text]:focus{outline:none;box-shadow:0 0 0 2p
 .scurve-grid{display:flex;flex-wrap:wrap;gap:8px}
 .pbar-wrap{height:4px;background:var(--color-background-secondary);border-radius:2px;margin-top:3px}
 .pbar{height:4px;border-radius:2px;background:#185FA5;transition:width .2s}
-.proj-list-item{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:8px;border:0.5px solid var(--color-border-tertiary);margin-bottom:8px;background:var(--color-background-primary);cursor:pointer;transition:border-color .15s}
-.proj-list-item:hover{border-color:var(--color-border-primary)}
-.proj-list-item.active-proj{border-color:#185FA5;border-width:1.5px}
+.proj-item{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:8px;border:0.5px solid var(--color-border-tertiary);margin-bottom:8px;background:var(--color-background-primary);cursor:pointer}
+.proj-item:hover{border-color:var(--color-border-primary)}
+.proj-item.active-proj{border:1.5px solid #185FA5}
 .proj-name-text{font-weight:500;font-size:14px}
 .proj-meta{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
-.toast{position:absolute;bottom:16px;right:16px;background:#185FA5;color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#185FA5;color:#fff;padding:8px 18px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;z-index:99}
 .toast.show{opacity:1}
-#setup-panel,#data-panel,#dash-panel,#projects-panel{display:none}
+.info-box{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:8px;padding:.75rem 1rem;font-size:13px;color:var(--color-text-secondary);margin-bottom:1rem;line-height:1.6}
+#setup-panel,#data-panel,#dash-panel,#cf-panel,#projects-panel{display:none}
 </style>
 
 <div class="app-header">
   <div style="display:flex;align-items:center">
-    <div class="logo"><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="1.5"><path d="M2 11 L7 2 L12 11 Z"/><line x1="4" y1="7.5" x2="10" y2="7.5"/></svg></div>
+    <div class="logo"><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="1.5"><path d="M2 11L7 2l5 9Z"/><line x1="4" y1="7.5" x2="10" y2="7.5"/></svg></div>
     <span class="app-title">EVM Dashboard</span>
     <span class="proj-chip" id="header-proj">No project open</span>
-  </div>
-  <div style="display:flex;gap:6px">
-    <button class="btn btn-sm" onclick="saveProject()" id="btn-save" style="display:none">
-      <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="2"/><rect x="5" y="2" width="6" height="4"/><rect x="4" y="9" width="8" height="5"/></svg>Save
-    </button>
   </div>
 </div>
 
@@ -78,153 +75,274 @@ input[type=number]:focus,input[type=text]:focus{outline:none;box-shadow:0 0 0 2p
   <button class="tab" onclick="showTab('setup')">Setup</button>
   <button class="tab" onclick="showTab('data')">Monthly data</button>
   <button class="tab" onclick="showTab('dash')">Dashboard</button>
+  <button class="tab" onclick="showTab('cf')">Cashflow</button>
 </div>
 
-<div class="content" style="position:relative">
+<div class="content">
 
-  <!-- PROJECTS -->
-  <div id="projects-panel">
-    <div class="card">
-      <div class="card-header">
-        <span class="card-title">Projects</span>
+<!-- PROJECTS -->
+<div id="projects-panel">
+  <div class="info-box">
+    Projects save as <strong>.json</strong> files to your <strong>local Downloads folder</strong> — nothing is sent to any server. Use <strong>Load project</strong> to reopen a saved file anytime.
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Projects</span>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-sm" onclick="document.getElementById('file-load').click()">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h4l2 2h4v8H3z"/></svg>Load project
+        </button>
+        <input type="file" id="file-load" accept=".json" style="display:none" onchange="loadFromFile(event)">
         <button class="btn btn-primary btn-sm" onclick="newProject()">+ New project</button>
       </div>
-      <div id="proj-list"><div style="color:var(--color-text-secondary);font-size:13px;padding:.5rem 0">No saved projects yet. Create one to get started.</div></div>
     </div>
-    <div id="import-area" class="card" style="display:none">
-      <div class="card-header"><span class="card-title">Import project (JSON)</span><button class="btn btn-sm" onclick="document.getElementById('import-area').style.display='none'">Cancel</button></div>
-      <textarea id="import-json" style="width:100%;height:100px;padding:8px;border:0.5px solid var(--color-border-secondary);border-radius:8px;font-size:12px;font-family:var(--font-mono);background:var(--color-background-primary);color:var(--color-text-primary);resize:vertical" placeholder="Paste exported JSON here..."></textarea>
-      <div class="btn-bar"><button class="btn btn-primary" onclick="doImport()">Import</button></div>
+    <div id="proj-list"><div style="color:var(--color-text-secondary);font-size:13px;padding:.5rem 0">No projects loaded. Create one or load a saved file.</div></div>
+  </div>
+</div>
+
+<!-- SETUP -->
+<div id="setup-panel">
+  <div class="card">
+    <div class="card-header"><span class="card-title">Project configuration</span></div>
+    <div class="form-row">
+      <div><div class="form-label">Project name</div><input type="text" id="proj-name"></div>
+      <div><div class="form-label">Contract value ($)</div><input type="number" id="contract-value" value="0" placeholder="e.g. 500000"></div>
+      <div><div class="form-label">Budget at completion (BAC) — hours</div><input type="number" id="bac" value="1000"></div>
+    </div>
+    <div class="form-row-2">
+      <div><div class="form-label">Planned duration (months)</div><input type="number" id="duration" min="1" max="60" value="12" onchange="buildScurveInputs()"></div>
+      <div><div class="form-label">Avg hourly cost rate ($/hr) — for cashflow</div><input type="number" id="cost-rate" value="75"></div>
+    </div>
+    <div class="divider"></div>
+    <div class="sec-label">Monthly planned % — cumulative S-curve baseline</div>
+    <div class="scurve-grid" id="scurve-inputs"></div>
+    <div class="btn-bar">
+      <button class="btn btn-primary" onclick="saveSetup()">Save setup &amp; go to data</button>
+      <button class="btn" onclick="generateLinear()">Fill linear</button>
+      <button class="btn" onclick="generateScurve()">Fill S-curve</button>
     </div>
   </div>
+</div>
 
-  <!-- SETUP -->
-  <div id="setup-panel">
-    <div class="card">
-      <div class="card-header"><span class="card-title">Project configuration</span></div>
-      <div class="form-row">
-        <div><div class="form-label">Project name</div><input type="text" id="proj-name" value=""></div>
-        <div><div class="form-label">Budget at completion (BAC) — hours</div><input type="number" id="bac" value="1000"></div>
-        <div><div class="form-label">Planned duration (months)</div><input type="number" id="duration" min="1" max="60" value="12" onchange="buildScurveInputs()"></div>
-      </div>
-      <div class="divider"></div>
-      <div class="sec-label">Monthly planned % — cumulative S-curve baseline</div>
-      <div class="scurve-grid" id="scurve-inputs"></div>
-      <div class="btn-bar">
-        <button class="btn btn-primary" onclick="saveSetup()">Save setup &amp; go to data</button>
-        <button class="btn" onclick="generateLinear()">Fill linear</button>
-        <button class="btn" onclick="generateScurve()">Fill S-curve</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- DATA -->
-  <div id="data-panel">
-    <div class="card">
-      <div class="card-header">
-        <span class="card-title">Monthly actuals</span>
+<!-- DATA -->
+<div id="data-panel">
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Monthly actuals</span>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-sm" onclick="saveProjectFile()">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13h10M8 2v8M5 7l3 3 3-3"/></svg>Save
+        </button>
         <button class="btn btn-sm" onclick="exportDataPDF()">
-          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13h10M8 2v8M5 7l3 3 3-3"/></svg>Export PDF
-        </button>
-      </div>
-      <div style="overflow-x:auto">
-        <table><thead><tr>
-          <th>Month</th><th class="num">Planned % (cum)</th><th class="num">Physical % (cum)</th><th class="num">Actual hrs (cum)</th><th class="num">EV preview</th>
-        </tr></thead><tbody id="data-tbody"></tbody></table>
-      </div>
-      <div class="btn-bar">
-        <button class="btn btn-primary" onclick="calcAndShow()">Calculate &amp; view dashboard</button>
-        <button class="btn" onclick="saveProject()">
-          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="2"/><rect x="5" y="2" width="6" height="4"/><rect x="4" y="9" width="8" height="5"/></svg>Save progress
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="2"/><line x1="5" y1="6" x2="11" y2="6"/><line x1="5" y1="9" x2="9" y2="9"/></svg>PDF
         </button>
       </div>
     </div>
+    <div style="overflow-x:auto">
+      <table><thead><tr>
+        <th>Month</th><th class="num">Planned % (cum)</th><th class="num">Physical % (cum)</th><th class="num">Actual hrs (cum)</th><th class="num">EV preview</th>
+      </tr></thead><tbody id="data-tbody"></tbody></table>
+    </div>
+    <div class="btn-bar">
+      <button class="btn btn-primary" onclick="calcAndShow()">Calculate &amp; view dashboard</button>
+    </div>
   </div>
+</div>
 
-  <!-- DASHBOARD -->
-  <div id="dash-panel">
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:.875rem">
-      <div id="status-badges"></div>
+<!-- DASHBOARD -->
+<div id="dash-panel">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:.875rem">
+    <div id="status-badges"></div>
+    <div style="display:flex;gap:6px">
+      <button class="btn btn-sm" onclick="saveProjectFile()">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13h10M8 2v8M5 7l3 3 3-3"/></svg>Save
+      </button>
       <button class="btn btn-sm" onclick="exportDashPDF()">
-        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13h10M8 2v8M5 7l3 3 3-3"/></svg>Export PDF
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="2"/><line x1="5" y1="6" x2="11" y2="6"/><line x1="5" y1="9" x2="9" y2="9"/></svg>PDF with charts
       </button>
     </div>
-    <div class="metric-grid" id="kpi-grid"></div>
-    <div class="card">
-      <div class="card-header"><span class="card-title">Earned value S-curve</span></div>
-      <div class="legend">
-        <span><span class="ldot" style="background:#378ADD"></span>PV</span>
-        <span><span class="ldot" style="background:#1D9E75"></span>EV</span>
-        <span><span class="ldot" style="background:#D85A30"></span>AC</span>
-      </div>
-      <div class="chart-wrap" style="height:250px"><canvas id="evChart"></canvas></div>
+  </div>
+  <div class="metric-grid" id="kpi-grid"></div>
+  <div class="card">
+    <div class="card-header"><span class="card-title">Earned value S-curve</span></div>
+    <div class="legend">
+      <span><span class="ldot" style="background:#378ADD"></span>PV</span>
+      <span><span class="ldot" style="background:#1D9E75"></span>EV</span>
+      <span><span class="ldot" style="background:#D85A30"></span>AC</span>
     </div>
-    <div class="card">
-      <div class="card-header"><span class="card-title">Performance indices (CPI &amp; SPI)</span></div>
-      <div class="legend">
-        <span><span class="ldot" style="background:#1D9E75"></span>CPI</span>
-        <span><span class="ldot" style="background:#378ADD"></span>SPI</span>
-        <span><span class="ldot" style="background:#B4B2A9"></span>1.0</span>
-      </div>
-      <div class="chart-wrap" style="height:190px"><canvas id="indexChart"></canvas></div>
+    <div class="chart-wrap" style="height:250px"><canvas id="evChart"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><span class="card-title">Performance indices (CPI &amp; SPI)</span></div>
+    <div class="legend">
+      <span><span class="ldot" style="background:#1D9E75"></span>CPI</span>
+      <span><span class="ldot" style="background:#378ADD"></span>SPI</span>
+      <span><span class="ldot" style="background:#B4B2A9"></span>1.0 target</span>
     </div>
-    <div class="card">
-      <div class="card-header"><span class="card-title">Variance (CV &amp; SV)</span></div>
-      <div class="legend">
-        <span><span class="ldot" style="background:#1D9E75"></span>CV</span>
-        <span><span class="ldot" style="background:#378ADD"></span>SV</span>
-      </div>
-      <div class="chart-wrap" style="height:190px"><canvas id="varChart"></canvas></div>
+    <div class="chart-wrap" style="height:190px"><canvas id="indexChart"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><span class="card-title">Variance (CV &amp; SV)</span></div>
+    <div class="legend">
+      <span><span class="ldot" style="background:#1D9E75"></span>CV</span>
+      <span><span class="ldot" style="background:#378ADD"></span>SV</span>
     </div>
-    <div class="card">
-      <div class="card-header"><span class="card-title">Period detail</span></div>
-      <div style="overflow-x:auto"><table><thead><tr>
-        <th>Month</th><th class="num">PV</th><th class="num">EV</th><th class="num">AC</th><th class="num">SV</th><th class="num">CV</th><th class="num">SPI</th><th class="num">CPI</th>
-      </tr></thead><tbody id="detail-tbody"></tbody></table></div>
+    <div class="chart-wrap" style="height:190px"><canvas id="varChart"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><span class="card-title">Period detail</span></div>
+    <div style="overflow-x:auto"><table><thead><tr>
+      <th>Month</th><th class="num">PV</th><th class="num">EV</th><th class="num">AC</th><th class="num">SV</th><th class="num">CV</th><th class="num">SPI</th><th class="num">CPI</th>
+    </tr></thead><tbody id="detail-tbody"></tbody></table></div>
+  </div>
+</div>
+
+<!-- CASHFLOW -->
+<div id="cf-panel">
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Cashflow forecast settings</span>
+    </div>
+    <div class="form-row">
+      <div>
+        <div class="form-label">Payment terms — client pays after (days)</div>
+        <input type="number" id="cf-pay-delay" value="30" min="0">
+      </div>
+      <div>
+        <div class="form-label">Retention % (held back by client)</div>
+        <input type="number" id="cf-retention" value="5" min="0" max="100">
+      </div>
+      <div>
+        <div class="form-label">Retention release (month)</div>
+        <input type="number" id="cf-ret-release" value="" placeholder="e.g. 14 (after project end)">
+      </div>
+    </div>
+    <div class="btn-bar">
+      <button class="btn btn-primary" onclick="buildCashflow()">Generate cashflow</button>
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div id="cf-results" style="display:none">
+    <div class="metric-grid" id="cf-kpis"></div>
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Monthly cashflow</span>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-sm" onclick="exportCfPDF()">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="2"/><line x1="5" y1="6" x2="11" y2="6"/><line x1="5" y1="9" x2="9" y2="9"/></svg>Export PDF
+          </button>
+        </div>
+      </div>
+      <div class="legend">
+        <span><span class="ldot" style="background:#1D9E75"></span>Revenue received</span>
+        <span><span class="ldot" style="background:#D85A30"></span>Cost outflow</span>
+        <span><span class="ldot" style="background:#378ADD"></span>Net cumulative</span>
+      </div>
+      <div class="chart-wrap" style="height:260px"><canvas id="cfChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Cashflow table</span></div>
+      <div style="overflow-x:auto">
+        <table><thead><tr>
+          <th>Month</th>
+          <th class="num">Progress %</th>
+          <th class="num">Revenue earned</th>
+          <th class="num">Retention held</th>
+          <th class="num">Revenue received</th>
+          <th class="num">Cost outflow</th>
+          <th class="num">Monthly net</th>
+          <th class="num">Cumulative net</th>
+        </tr></thead><tbody id="cf-tbody"></tbody></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
-let state={id:null,name:'',bac:1000,duration:12,planned:[],actuals:[]};
-let evChart,indexChart,varChart;
+let projects=[], activeIdx=-1;
+let state={name:'',contractValue:0,bac:1000,duration:12,costRate:75,planned:[],actuals:[]};
+let evChart,indexChart,varChart,cfChart;
 let lastCalc={labels:[],pv:[],ev:[],ac:[],sv:[],cv:[],spi:[],cpi:[],kpis:{}};
+let cfData=[];
 
 function toast(msg){
   const el=document.getElementById('toast');
   el.textContent=msg;el.classList.add('show');
-  setTimeout(()=>el.classList.remove('show'),2200);
+  setTimeout(()=>el.classList.remove('show'),2400);
 }
 
 function showTab(t){
-  ['projects','setup','data','dash'].forEach((s,i)=>{
+  ['projects','setup','data','dash','cf'].forEach((s,i)=>{
     document.querySelectorAll('.tab')[i].classList.toggle('active',s===t);
     document.getElementById(s+'-panel').style.display=s===t?'block':'none';
   });
-  document.getElementById('btn-save').style.display=state.id?'flex':'none';
+}
+
+function renderProjList(){
+  const el=document.getElementById('proj-list');
+  if(!projects.length){el.innerHTML='<div style="color:var(--color-text-secondary);font-size:13px;padding:.5rem 0">No projects. Create one or load a saved file.</div>';return;}
+  el.innerHTML=projects.map((p,i)=>`
+    <div class="proj-item ${i===activeIdx?'active-proj':''}" onclick="openProject(${i})">
+      <div>
+        <div class="proj-name-text">${p.name||'Unnamed'}</div>
+        <div class="proj-meta">Contract: $${(p.contractValue||0).toLocaleString()} &nbsp;|&nbsp; BAC: ${p.bac} hrs &nbsp;|&nbsp; ${p.duration} mo &nbsp;|&nbsp; ${(p.actuals||[]).filter(a=>a.pct!=null).length} months entered</div>
+      </div>
+      <div style="display:flex;gap:6px" onclick="event.stopPropagation()">
+        <button class="btn btn-sm" onclick="saveOneFile(${i})">
+          <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13h10M8 2v8M5 7l3 3 3-3"/></svg>Save
+        </button>
+        <button class="btn btn-sm btn-danger" onclick="deleteProject(${i})">Delete</button>
+      </div>
+    </div>`).join('');
 }
 
 function newProject(){
-  state={id:'proj_'+Date.now(),name:'',bac:1000,duration:12,planned:[],actuals:[]};
+  const p={name:'',contractValue:0,bac:1000,duration:12,costRate:75,planned:[],actuals:[]};
+  projects.push(p); activeIdx=projects.length-1; state=p;
   document.getElementById('proj-name').value='';
+  document.getElementById('contract-value').value=0;
   document.getElementById('bac').value=1000;
   document.getElementById('duration').value=12;
+  document.getElementById('cost-rate').value=75;
   buildScurveInputs();
   document.getElementById('header-proj').textContent='New project';
-  showTab('setup');
+  showTab('setup'); renderProjList();
+}
+
+function openProject(i){
+  activeIdx=i; state=projects[i];
+  document.getElementById('proj-name').value=state.name||'';
+  document.getElementById('contract-value').value=state.contractValue||0;
+  document.getElementById('bac').value=state.bac||1000;
+  document.getElementById('duration').value=state.duration||12;
+  document.getElementById('cost-rate').value=state.costRate||75;
+  buildScurveInputs();
+  document.querySelectorAll('#scurve-inputs input').forEach((inp,j)=>{if(state.planned[j]!=null){inp.value=state.planned[j];updateBar(inp,j);}});
+  document.getElementById('header-proj').textContent=state.name||'Unnamed';
+  buildDataTable(); renderProjList();
+  if((state.actuals||[]).some(a=>a.pct!=null)) calcAndShow(); else showTab('data');
+}
+
+function deleteProject(i){
+  if(!confirm('Delete "'+projects[i].name+'"?'))return;
+  projects.splice(i,1);
+  if(activeIdx===i){activeIdx=-1;state={name:'',contractValue:0,bac:1000,duration:12,costRate:75,planned:[],actuals:[]};document.getElementById('header-proj').textContent='No project open';}
+  else if(activeIdx>i) activeIdx--;
+  renderProjList(); toast('Deleted');
 }
 
 function buildScurveInputs(){
   const d=+document.getElementById('duration').value||12;
-  const old=state.planned.slice();
-  const c=document.getElementById('scurve-inputs');c.innerHTML='';
+  const old=(state.planned||[]).slice();
+  const c=document.getElementById('scurve-inputs'); c.innerHTML='';
   for(let i=0;i<d;i++){
-    const v=old[i]!==undefined?old[i]:Math.round((i+1)/d*100);
+    const v=old[i]!=null?old[i]:Math.round((i+1)/d*100);
     const w=document.createElement('div');
     w.style.cssText='display:flex;flex-direction:column;align-items:center;gap:3px;min-width:56px';
     w.innerHTML=`<span style="font-size:11px;color:var(--color-text-secondary)">M${i+1}</span>
@@ -233,43 +351,40 @@ function buildScurveInputs(){
     c.appendChild(w);
   }
 }
-
 function updateBar(inp,i){const b=document.getElementById('bar'+i);if(b)b.style.width=Math.min(100,Math.max(0,+inp.value||0))+'%';}
 function generateLinear(){const d=+document.getElementById('duration').value||12;document.querySelectorAll('#scurve-inputs input').forEach((inp,i)=>{inp.value=Math.round((i+1)/d*100);updateBar(inp,i);});}
 function generateScurve(){
-  const d=+document.getElementById('duration').value||12;
-  const s=v=>1/(1+Math.exp(-8*(v-.5)));
-  document.querySelectorAll('#scurve-inputs input').forEach((inp,i)=>{
-    const x=(i+1)/d;inp.value=Math.round((s(x)-s(0))/(s(1)-s(0))*100);updateBar(inp,i);
-  });
+  const d=+document.getElementById('duration').value||12,s=v=>1/(1+Math.exp(-8*(v-.5)));
+  document.querySelectorAll('#scurve-inputs input').forEach((inp,i)=>{const x=(i+1)/d;inp.value=Math.round((s(x)-s(0))/(s(1)-s(0))*100);updateBar(inp,i);});
 }
 
 function saveSetup(){
   const nm=document.getElementById('proj-name').value.trim();
-  if(!nm){alert('Please enter a project name.');return;}
+  if(!nm){alert('Enter a project name.');return;}
   state.name=nm;
+  state.contractValue=+document.getElementById('contract-value').value||0;
   state.bac=+document.getElementById('bac').value||1000;
   state.duration=+document.getElementById('duration').value||12;
+  state.costRate=+document.getElementById('cost-rate').value||75;
   state.planned=Array.from(document.querySelectorAll('#scurve-inputs input')).map(i=>+i.value||0);
+  if(activeIdx>=0) projects[activeIdx]=state;
   document.getElementById('header-proj').textContent=state.name;
-  buildDataTable();
-  showTab('data');
+  buildDataTable(); renderProjList(); showTab('data');
 }
 
 function buildDataTable(){
-  const tbody=document.getElementById('data-tbody');tbody.innerHTML='';
+  const tbody=document.getElementById('data-tbody'); tbody.innerHTML='';
   for(let i=0;i<state.duration;i++){
-    const a=state.actuals[i]||{pct:null,ac:null};
+    const a=(state.actuals||[])[i]||{pct:null,ac:null};
     const tr=document.createElement('tr');
     tr.innerHTML=`<td>Month ${i+1}</td>
       <td class="num">${state.planned[i]??'—'}%</td>
-      <td class="num"><input type="number" min="0" max="100" style="width:78px;text-align:right" placeholder="—" value="${a.pct!==null&&a.pct!==undefined?a.pct:''}" id="pct${i}" oninput="upEV(${i})"></td>
-      <td class="num"><input type="number" min="0" style="width:88px;text-align:right" placeholder="—" value="${a.ac!==null&&a.ac!==undefined?a.ac:''}" id="ac${i}"></td>
-      <td class="num" id="evprev${i}" style="color:var(--color-text-secondary);font-size:12px">${a.pct!==null&&a.pct!==undefined?((a.pct/100)*state.bac).toFixed(0):''}</td>`;
+      <td class="num"><input type="number" min="0" max="100" style="width:78px;text-align:right" placeholder="—" value="${a.pct!=null?a.pct:''}" id="pct${i}" oninput="upEV(${i})"></td>
+      <td class="num"><input type="number" min="0" style="width:88px;text-align:right" placeholder="—" value="${a.ac!=null?a.ac:''}" id="ac${i}"></td>
+      <td class="num" id="evprev${i}" style="color:var(--color-text-secondary);font-size:12px">${a.pct!=null?((a.pct/100)*state.bac).toFixed(0):''}</td>`;
     tbody.appendChild(tr);
   }
 }
-
 function upEV(i){const v=document.getElementById('pct'+i).value;const el=document.getElementById('evprev'+i);if(el)el.textContent=v!==''?((+v/100)*state.bac).toFixed(0):'';}
 
 function readActuals(){
@@ -283,9 +398,10 @@ function readActuals(){
 
 function calcAndShow(){
   state.actuals=readActuals();
+  if(activeIdx>=0) projects[activeIdx]=state;
   const rows=state.actuals;
   let lastValid=-1;
-  rows.forEach((r,i)=>{if(r.pct!==null&&r.ac!==null)lastValid=i;});
+  rows.forEach((r,i)=>{if(r.pct!=null&&r.ac!=null)lastValid=i;});
   const labels=[],pvA=[],evA=[],acA=[],spiA=[],cpiA=[],svA=[],cvA=[];
   for(let i=0;i<=lastValid;i++){
     labels.push('M'+(i+1));
@@ -302,29 +418,30 @@ function calcAndShow(){
   const vac=+(state.bac-eac).toFixed(1),etc=+(eac-curAC).toFixed(1);
   const kpis={curEV,curAC,curPV,curCPI,curSPI,eac,vac,etc,cv:n?cvA[n-1]:0,sv:n?svA[n-1]:0,bac:state.bac};
   lastCalc={labels,pv:pvA,ev:evA,ac:acA,sv:svA,cv:cvA,spi:spiA,cpi:cpiA,kpis};
-  renderKPIs(kpis);renderBadges(kpis);renderCharts(labels,pvA,evA,acA,spiA,cpiA,svA,cvA);renderDetail(labels,pvA,evA,acA,svA,cvA,spiA,cpiA);
+  renderKPIs(kpis);renderBadges(kpis);
+  renderCharts(labels,pvA,evA,acA,spiA,cpiA,svA,cvA);
+  renderDetail(labels,pvA,evA,acA,svA,cvA,spiA,cpiA);
   showTab('dash');
 }
 
 function renderKPIs(d){
-  const fmt=v=>v.toLocaleString(undefined,{maximumFractionDigits:1}),fi=v=>v!==null?v.toFixed(2):'—',sg=v=>v>=0?'+':'';
+  const fmt=v=>v.toLocaleString(undefined,{maximumFractionDigits:1}),fi=v=>v!=null?v.toFixed(2):'—',sg=v=>v>=0?'+':'';
   document.getElementById('kpi-grid').innerHTML=[
     {l:'EV',v:fmt(d.curEV)+' h',c:'neutral'},{l:'PV',v:fmt(d.curPV)+' h',c:'neutral'},{l:'AC',v:fmt(d.curAC)+' h',c:'neutral'},
     {l:'CPI',v:fi(d.curCPI),c:d.curCPI>=1?'good':'bad'},{l:'SPI',v:fi(d.curSPI),c:d.curSPI>=1?'good':'bad'},
     {l:'CV',v:sg(d.cv)+fmt(d.cv)+' h',c:d.cv>=0?'good':'bad'},{l:'SV',v:sg(d.sv)+fmt(d.sv)+' h',c:d.sv>=0?'good':'bad'},
     {l:'EAC',v:fmt(d.eac)+' h',c:'neutral'},{l:'VAC',v:sg(d.vac)+fmt(d.vac)+' h',c:d.vac>=0?'good':'bad'},
     {l:'ETC',v:fmt(d.etc)+' h',c:'neutral'},{l:'BAC',v:fmt(d.bac)+' h',c:'neutral'},
-    {l:'Overrun',v:d.vac<0?fmt(Math.abs(d.vac))+' h':'On budget',c:d.vac<0?'bad':'good'},
+    {l:'Overrun',v:d.vac<0?fmt(Math.abs(d.vac))+' h over':'On budget',c:d.vac<0?'bad':'good'},
   ].map(it=>`<div class="metric"><div class="metric-label">${it.l}</div><div class="metric-value ${it.c}">${it.v}</div></div>`).join('');
 }
 
 function renderBadges(d){
-  const items=[
+  document.getElementById('status-badges').innerHTML=[
     d.curCPI>=1?['good','Cost on budget']:['bad',`CPI ${d.curCPI.toFixed(2)}`],
     d.curSPI>=1?['good','Schedule on time']:['warn',`SPI ${d.curSPI.toFixed(2)}`],
     d.vac>=0?['good','No overrun']:['bad',`Overrun ${Math.abs(d.vac).toFixed(0)} h`],
-  ];
-  document.getElementById('status-badges').innerHTML=items.map(([t,txt])=>`<span class="badge badge-${t}"><span class="bdot"></span>${txt}</span>`).join('');
+  ].map(([t,txt])=>`<span class="badge badge-${t}"><span class="bdot"></span>${txt}</span>`).join('');
 }
 
 function dc(r){if(r)r.destroy();}
@@ -348,7 +465,7 @@ function renderCharts(labels,pv,ev,ac,spi,cpi,sv,cv){
 }
 
 function renderDetail(labels,pv,ev,ac,sv,cv,spi,cpi){
-  const fmt=v=>v!==null?v.toLocaleString(undefined,{maximumFractionDigits:1}):'—',fi=v=>v!==null?v.toFixed(2):'—',cs=v=>v>=0?'color:#1D9E75':'color:#E24B4A';
+  const fmt=v=>v!=null?v.toLocaleString(undefined,{maximumFractionDigits:1}):'—',fi=v=>v!=null?v.toFixed(2):'—',cs=v=>v>=0?'color:#1D9E75':'color:#E24B4A';
   document.getElementById('detail-tbody').innerHTML=labels.map((l,i)=>`<tr>
     <td>${l}</td><td class="num">${fmt(pv[i])}</td><td class="num">${fmt(ev[i])}</td><td class="num">${fmt(ac[i])}</td>
     <td class="num" style="${cs(sv[i])}">${(sv[i]>=0?'+':'')+fmt(sv[i])}</td>
@@ -358,87 +475,151 @@ function renderDetail(labels,pv,ev,ac,sv,cv,spi,cpi){
   </tr>`).join('');
 }
 
-async function saveProject(){
+// ---- CASHFLOW ----
+function buildCashflow(){
+  if(!state.name){alert('Open a project first.');return;}
+  const cv=state.contractValue||0;
+  const bac=state.bac||1000;
+  const rate=state.costRate||75;
+  const dur=state.duration||12;
+  const planned=state.planned||[];
+  const payDelay=+document.getElementById('cf-pay-delay').value||30;
+  const retPct=(+document.getElementById('cf-retention').value||0)/100;
+  const retRelease=+document.getElementById('cf-ret-release').value||0;
+  const payDelayMonths=Math.round(payDelay/30);
+
+  // monthly incremental planned progress
+  cfData=[];
+  let cumNet=0, totalRetention=0;
+  const totalMonths=Math.max(dur, retRelease||dur);
+
+  for(let i=1;i<=totalMonths;i++){
+    const cumPct=i<=dur?(planned[i-1]||0):100;
+    const prevCumPct=i<=1?0:(i-1<=dur?(planned[i-2]||0):100);
+    const monthlyPct=Math.max(0,cumPct-prevCumPct);
+
+    // revenue earned this month (based on contract value)
+    const revenueEarned=cv*(monthlyPct/100);
+    const retHeld=revenueEarned*retPct;
+    const revenueNet=revenueEarned-retHeld;
+    totalRetention+=retHeld;
+
+    // revenue received = net revenue from [payDelayMonths] ago
+    const receiveFromMonth=i-payDelayMonths;
+    let revenueReceived=0;
+    if(receiveFromMonth>=1&&receiveFromMonth<=dur){
+      const rcumPct=planned[receiveFromMonth-1]||0;
+      const rprevPct=receiveFromMonth<=1?0:(planned[receiveFromMonth-2]||0);
+      const rpct=Math.max(0,rcumPct-rprevPct);
+      revenueReceived=cv*(rpct/100)*(1-retPct);
+    }
+    // retention release
+    if(retRelease>0&&i===retRelease) revenueReceived+=totalRetention;
+
+    // cost outflow = planned hours this month × rate
+    const costHours=bac*(monthlyPct/100);
+    const costOut=costHours*rate;
+
+    const monthlyNet=revenueReceived-costOut;
+    cumNet+=monthlyNet;
+    cfData.push({month:i,monthlyPct:+monthlyPct.toFixed(1),revenueEarned:+revenueEarned.toFixed(0),retHeld:+retHeld.toFixed(0),revenueReceived:+revenueReceived.toFixed(0),costOut:+costOut.toFixed(0),monthlyNet:+monthlyNet.toFixed(0),cumNet:+cumNet.toFixed(0)});
+  }
+
+  renderCfKPIs();
+  renderCfChart();
+  renderCfTable();
+  document.getElementById('cf-results').style.display='block';
+}
+
+function renderCfKPIs(){
+  const totalRev=cfData.reduce((s,r)=>s+r.revenueReceived,0);
+  const totalCost=cfData.reduce((s,r)=>s+r.costOut,0);
+  const minCum=Math.min(...cfData.map(r=>r.cumNet));
+  const maxCum=Math.max(...cfData.map(r=>r.cumNet));
+  const peakNeg=cfData.filter(r=>r.cumNet<0);
+  const fmt=v=>'$'+Math.abs(v).toLocaleString(undefined,{maximumFractionDigits:0});
+  document.getElementById('cf-kpis').innerHTML=[
+    {l:'Total revenue',v:'$'+(totalRev).toLocaleString(undefined,{maximumFractionDigits:0}),c:'neutral'},
+    {l:'Total cost',v:'$'+(totalCost).toLocaleString(undefined,{maximumFractionDigits:0}),c:'neutral'},
+    {l:'Net margin',v:'$'+((totalRev-totalCost)).toLocaleString(undefined,{maximumFractionDigits:0}),c:totalRev>=totalCost?'good':'bad'},
+    {l:'Peak overdraft',v:minCum<0?fmt(minCum)+' deficit':'None',c:minCum<0?'bad':'good'},
+    {l:'Peak surplus',v:fmt(maxCum),c:'good'},
+    {l:'Financing needed',v:peakNeg.length?fmt(minCum)+' (M'+peakNeg[0].month+')':'None',c:peakNeg.length?'bad':'good'},
+  ].map(it=>`<div class="metric"><div class="metric-label">${it.l}</div><div class="metric-value ${it.c}">${it.v}</div></div>`).join('');
+}
+
+function renderCfChart(){
+  dc(cfChart);
+  const labels=cfData.map(r=>'M'+r.month);
+  const gc='rgba(128,128,128,0.12)',f={size:11},tk={font:f,autoSkip:false,maxRotation:0};
+  cfChart=new Chart(document.getElementById('cfChart'),{
+    data:{labels,datasets:[
+      {type:'bar',data:cfData.map(r=>r.revenueReceived),backgroundColor:'rgba(29,158,117,.6)',borderRadius:3,label:'Revenue received',yAxisID:'y'},
+      {type:'bar',data:cfData.map(r=>-r.costOut),backgroundColor:'rgba(216,90,48,.6)',borderRadius:3,label:'Cost outflow',yAxisID:'y'},
+      {type:'line',data:cfData.map(r=>r.cumNet),borderColor:'#378ADD',tension:.35,pointRadius:3,borderWidth:2,label:'Cumulative net',yAxisID:'y'},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{
+      x:{ticks:tk,grid:{color:gc}},
+      y:{ticks:{font:f,callback:v=>'$'+v.toLocaleString()},grid:{color:gc}},
+    }}
+  });
+}
+
+function renderCfTable(){
+  const fmt=v=>'$'+v.toLocaleString(undefined,{maximumFractionDigits:0});
+  const cs=v=>v>=0?'color:#1D9E75':'color:#E24B4A';
+  document.getElementById('cf-tbody').innerHTML=cfData.map(r=>`<tr>
+    <td>Month ${r.month}</td>
+    <td class="num">${r.monthlyPct}%</td>
+    <td class="num">${fmt(r.revenueEarned)}</td>
+    <td class="num" style="color:#E24B4A">${fmt(r.retHeld)}</td>
+    <td class="num">${fmt(r.revenueReceived)}</td>
+    <td class="num" style="color:#E24B4A">${fmt(r.costOut)}</td>
+    <td class="num" style="${cs(r.monthlyNet)}">${(r.monthlyNet>=0?'+':'')+fmt(r.monthlyNet)}</td>
+    <td class="num" style="${cs(r.cumNet)}">${(r.cumNet>=0?'+':'')+fmt(r.cumNet)}</td>
+  </tr>`).join('');
+}
+
+// ---- FILE SAVE / LOAD ----
+function downloadJSON(data,filename){
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function saveProjectFile(){
   if(!state.name){alert('Set up the project first.');return;}
   state.actuals=readActuals();
-  try{
-    await window.storage.set(state.id,JSON.stringify(state));
-    toast('Project saved');
-    renderProjList();
-  }catch(e){toast('Save failed: '+e.message);}
+  if(activeIdx>=0) projects[activeIdx]=state;
+  downloadJSON(state,(state.name.replace(/\s+/g,'_')||'project')+'.json');
+  toast('Saved: '+state.name.replace(/\s+/g,'_')+'.json → Downloads');
+}
+function saveOneFile(i){
+  const p=projects[i];
+  downloadJSON(p,(p.name.replace(/\s+/g,'_')||'project')+'.json');
+  toast('Saved: '+p.name+'.json → Downloads');
+}
+function loadFromFile(evt){
+  const file=evt.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{
+      const p=JSON.parse(e.target.result);
+      if(!p.name||!p.bac)throw new Error('Missing required fields');
+      const exists=projects.findIndex(x=>x.name===p.name);
+      if(exists>=0){if(!confirm('"'+p.name+'" already loaded. Replace?'))return;projects[exists]=p;activeIdx=exists;}
+      else{projects.push(p);activeIdx=projects.length-1;}
+      state=projects[activeIdx];
+      document.getElementById('header-proj').textContent=state.name;
+      buildDataTable(); renderProjList(); toast('Loaded: '+p.name);
+      if((state.actuals||[]).some(a=>a.pct!=null)) calcAndShow(); else showTab('data');
+    }catch(err){alert('Could not load: '+err.message);}
+  };
+  reader.readAsText(file);
+  evt.target.value='';
 }
 
-async function loadAllProjects(){
-  try{
-    const res=await window.storage.list('proj_');
-    return res&&res.keys?res.keys:[];
-  }catch(e){return[];}
-}
-
-async function renderProjList(){
-  const keys=await loadAllProjects();
-  const el=document.getElementById('proj-list');
-  if(!keys.length){el.innerHTML='<div style="color:var(--color-text-secondary);font-size:13px;padding:.5rem 0">No saved projects yet. Click "+ New project" to create one.</div>';return;}
-  const items=await Promise.all(keys.map(async k=>{
-    try{const r=await window.storage.get(k);return r?JSON.parse(r.value):null;}catch(e){return null;}
-  }));
-  el.innerHTML=items.filter(Boolean).sort((a,b)=>a.name.localeCompare(b.name)).map(p=>`
-    <div class="proj-list-item ${state.id===p.id?'active-proj':''}" onclick="openProject('${p.id}')">
-      <div>
-        <div class="proj-name-text">${p.name}</div>
-        <div class="proj-meta">BAC: ${p.bac} hrs &nbsp;|&nbsp; ${p.duration} months &nbsp;|&nbsp; ${p.actuals.filter(a=>a.pct!==null).length} months entered</div>
-      </div>
-      <div style="display:flex;gap:6px">
-        <button class="btn btn-sm" onclick="event.stopPropagation();exportProjectJSON('${p.id}')">Export JSON</button>
-        <button class="btn btn-sm btn-danger" onclick="event.stopPropagation();deleteProject('${p.id}')">Delete</button>
-      </div>
-    </div>`).join('');
-}
-
-async function openProject(id){
-  try{
-    const r=await window.storage.get(id);
-    if(!r)return;
-    state=JSON.parse(r.value);
-    document.getElementById('proj-name').value=state.name;
-    document.getElementById('bac').value=state.bac;
-    document.getElementById('duration').value=state.duration;
-    buildScurveInputs();
-    const ins=document.querySelectorAll('#scurve-inputs input');
-    ins.forEach((inp,i)=>{if(state.planned[i]!==undefined){inp.value=state.planned[i];updateBar(inp,i);}});
-    document.getElementById('header-proj').textContent=state.name;
-    buildDataTable();
-    document.getElementById('btn-save').style.display='flex';
-    if(state.actuals.some(a=>a.pct!==null)) calcAndShow(); else showTab('data');
-    renderProjList();
-  }catch(e){toast('Load failed: '+e.message);}
-}
-
-async function deleteProject(id){
-  if(!confirm('Delete this project?'))return;
-  try{await window.storage.delete(id);if(state.id===id)state={id:null,name:'',bac:1000,duration:12,planned:[],actuals:[]};toast('Deleted');renderProjList();}
-  catch(e){toast('Delete failed');}
-}
-
-async function exportProjectJSON(id){
-  try{
-    const r=await window.storage.get(id);
-    if(!r)return;
-    const blob=new Blob([r.value],{type:'application/json'});
-    const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-    a.download=(JSON.parse(r.value).name||'project').replace(/\s+/g,'_')+'.json';a.click();
-  }catch(e){toast('Export failed');}
-}
-
-function doImport(){
-  try{
-    const p=JSON.parse(document.getElementById('import-json').value);
-    if(!p.name||!p.bac)throw new Error('Invalid format');
-    p.id='proj_'+Date.now();
-    state=p;
-    window.storage.set(p.id,JSON.stringify(p)).then(()=>{toast('Imported: '+p.name);document.getElementById('import-area').style.display='none';renderProjList();});
-  }catch(e){alert('Could not parse JSON: '+e.message);}
-}
+// ---- PDF EXPORTS ----
+function canvasImg(canvas,w,h){return{img:canvas.toDataURL('image/png'),w,h};}
 
 function exportDataPDF(){
   const{jsPDF}=window.jspdf;
@@ -449,43 +630,110 @@ function exportDataPDF(){
   doc.setTextColor(0);
   const body=[];
   for(let i=0;i<state.duration;i++){
-    const a=state.actuals[i]||{pct:null,ac:null};
-    const ev=a.pct!==null?((a.pct/100)*state.bac).toFixed(1):'—';
-    body.push([`Month ${i+1}`,state.planned[i]+'%',a.pct!==null?a.pct+'%':'—',a.ac!==null?a.ac:'—',ev]);
+    const a=(state.actuals||[])[i]||{pct:null,ac:null};
+    const ev=a.pct!=null?((a.pct/100)*state.bac).toFixed(1):'—';
+    body.push([`Month ${i+1}`,state.planned[i]+'%',a.pct!=null?a.pct+'%':'—',a.ac!=null?a.ac:'—',ev]);
   }
   doc.autoTable({startY:26,head:[['Month','Planned % (cum)','Physical % (cum)','Actual hrs (cum)','EV (hrs)']],body,styles:{fontSize:9},headStyles:{fillColor:[24,95,165],textColor:255,fontStyle:'bold'},alternateRowStyles:{fillColor:[245,248,252]}});
-  doc.save(`${state.name.replace(/\s+/g,'_')}_data.pdf`);
+  doc.save(state.name.replace(/\s+/g,'_')+'_data.pdf');
 }
 
 function exportDashPDF(){
   const{jsPDF}=window.jspdf;
   const d=lastCalc.kpis;
-  const fmt=v=>v.toLocaleString(undefined,{maximumFractionDigits:1}),fi=v=>v!==null?v.toFixed(2):'—',sg=v=>v>=0?'+':'';
+  if(!d||!d.bac){alert('Calculate the dashboard first.');return;}
+  const fmt=v=>v.toLocaleString(undefined,{maximumFractionDigits:1}),fi=v=>v!=null?v.toFixed(2):'—',sg=v=>v>=0?'+':'';
   const doc=new jsPDF({unit:'mm',format:'a4'});
+  const pw=doc.internal.pageSize.getWidth()-28;
+
   doc.setFontSize(13);doc.setFont('helvetica','bold');doc.text(`${state.name} — EVM Dashboard`,14,14);
   doc.setFontSize(9);doc.setFont('helvetica','normal');doc.setTextColor(120);
   doc.text(`Exported ${new Date().toLocaleDateString()}  |  BAC: ${state.bac} hrs`,14,21);
   doc.setTextColor(0);
   doc.setFontSize(10);doc.setFont('helvetica','bold');doc.text('Key performance indicators',14,30);
   doc.autoTable({startY:34,body:[
-    ['Earned Value (EV)',fmt(d.curEV)+' hrs','Planned Value (PV)',fmt(d.curPV)+' hrs'],
-    ['Actual Cost (AC)',fmt(d.curAC)+' hrs','BAC',fmt(d.bac)+' hrs'],
-    ['CPI',fi(d.curCPI),'SPI',fi(d.curSPI)],
-    ['Cost Variance (CV)',sg(d.cv)+fmt(d.cv)+' hrs','Schedule Variance (SV)',sg(d.sv)+fmt(d.sv)+' hrs'],
-    ['EAC',fmt(d.eac)+' hrs','VAC',sg(d.vac)+fmt(d.vac)+' hrs'],
-    ['ETC',fmt(d.etc)+' hrs','',''],
-  ],styles:{fontSize:9},columnStyles:{0:{fontStyle:'bold',cellWidth:55},1:{cellWidth:35},2:{fontStyle:'bold',cellWidth:55},3:{cellWidth:35}},theme:'grid'});
-  let y=doc.lastAutoTable.finalY+8;
-  doc.setFontSize(10);doc.setFont('helvetica','bold');doc.text('Period detail',14,y);
-  doc.autoTable({startY:y+4,head:[['Month','PV','EV','AC','SV','CV','SPI','CPI']],
-    body:lastCalc.labels.map((l,i)=>[l,lastCalc.pv[i]?.toFixed(1),lastCalc.ev[i]?.toFixed(1),lastCalc.ac[i]?.toFixed(1),
-      (lastCalc.sv[i]>=0?'+':'')+lastCalc.sv[i]?.toFixed(1),(lastCalc.cv[i]>=0?'+':'')+lastCalc.cv[i]?.toFixed(1),
+    ['EV',fmt(d.curEV)+' hrs','PV',fmt(d.curPV)+' hrs','AC',fmt(d.curAC)+' hrs'],
+    ['CPI',fi(d.curCPI),'SPI',fi(d.curSPI),'BAC',fmt(d.bac)+' hrs'],
+    ['CV',sg(d.cv)+fmt(d.cv)+' hrs','SV',sg(d.sv)+fmt(d.sv)+' hrs','EAC',fmt(d.eac)+' hrs'],
+    ['VAC',sg(d.vac)+fmt(d.vac)+' hrs','ETC',fmt(d.etc)+' hrs','',''],
+  ],styles:{fontSize:9},columnStyles:{0:{fontStyle:'bold'},2:{fontStyle:'bold'},4:{fontStyle:'bold'}},theme:'grid'});
+
+  let y=doc.lastAutoTable.finalY+6;
+
+  // EV chart
+  if(evChart){
+    const c=evChart.canvas;
+    doc.setFontSize(9);doc.setFont('helvetica','bold');doc.text('Earned value S-curve',14,y+4);
+    doc.addImage(c.toDataURL('image/png'),'PNG',14,y+6,pw,50);y+=60;
+  }
+  // index chart
+  if(indexChart){
+    const c=indexChart.canvas;
+    if(y>220){doc.addPage();y=14;}
+    doc.setFontSize(9);doc.setFont('helvetica','bold');doc.text('Performance indices (CPI & SPI)',14,y+4);
+    doc.addImage(c.toDataURL('image/png'),'PNG',14,y+6,pw,40);y+=50;
+  }
+  // variance chart
+  if(varChart){
+    const c=varChart.canvas;
+    if(y>220){doc.addPage();y=14;}
+    doc.setFontSize(9);doc.setFont('helvetica','bold');doc.text('Variance (CV & SV)',14,y+4);
+    doc.addImage(c.toDataURL('image/png'),'PNG',14,y+6,pw,40);y+=50;
+  }
+
+  // detail table
+  if(y>200){doc.addPage();y=14;}
+  doc.setFontSize(9);doc.setFont('helvetica','bold');doc.text('Period detail',14,y+4);
+  doc.autoTable({startY:y+8,head:[['Month','PV','EV','AC','SV','CV','SPI','CPI']],
+    body:lastCalc.labels.map((l,i)=>[l,
+      lastCalc.pv[i]?.toFixed(1),lastCalc.ev[i]?.toFixed(1),lastCalc.ac[i]?.toFixed(1),
+      (lastCalc.sv[i]>=0?'+':'')+lastCalc.sv[i]?.toFixed(1),
+      (lastCalc.cv[i]>=0?'+':'')+lastCalc.cv[i]?.toFixed(1),
       lastCalc.spi[i]?.toFixed(2),lastCalc.cpi[i]?.toFixed(2)]),
     styles:{fontSize:8},headStyles:{fillColor:[24,95,165],textColor:255,fontStyle:'bold'},alternateRowStyles:{fillColor:[245,248,252]}});
-  doc.save(`${state.name.replace(/\s+/g,'_')}_dashboard.pdf`);
+  doc.save(state.name.replace(/\s+/g,'_')+'_dashboard.pdf');
+}
+
+function exportCfPDF(){
+  if(!cfData.length){alert('Generate cashflow first.');return;}
+  const{jsPDF}=window.jspdf;
+  const doc=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+  const pw=doc.internal.pageSize.getWidth()-28;
+  const fmt=v=>'$'+Math.abs(v).toLocaleString(undefined,{maximumFractionDigits:0});
+  const sg=v=>v>=0?'+':'-';
+
+  doc.setFontSize(13);doc.setFont('helvetica','bold');doc.text(`${state.name} — Cashflow Forecast`,14,14);
+  doc.setFontSize(9);doc.setFont('helvetica','normal');doc.setTextColor(120);
+  doc.text(`Contract: $${(state.contractValue||0).toLocaleString()}  |  Rate: $${state.costRate}/hr  |  Exported ${new Date().toLocaleDateString()}`,14,21);
+  doc.setTextColor(0);
+
+  if(cfChart){
+    doc.addImage(cfChart.canvas.toDataURL('image/png'),'PNG',14,26,pw,60);
+  }
+
+  const tableY=cfChart?92:26;
+  doc.autoTable({startY:tableY,
+    head:[['Month','Progress %','Revenue earned','Retention held','Revenue received','Cost outflow','Monthly net','Cumulative net']],
+    body:cfData.map(r=>[
+      'M'+r.month, r.monthlyPct+'%',
+      fmt(r.revenueEarned), fmt(r.retHeld),
+      fmt(r.revenueReceived), fmt(r.costOut),
+      sg(r.monthlyNet)+fmt(r.monthlyNet),
+      sg(r.cumNet)+fmt(r.cumNet),
+    ]),
+    styles:{fontSize:8},
+    headStyles:{fillColor:[24,95,165],textColor:255,fontStyle:'bold'},
+    alternateRowStyles:{fillColor:[245,248,252]},
+    didParseCell:function(data){
+      if(data.section==='body'&&data.column.index>=6){
+        const v=cfData[data.row.index][data.column.index===6?'monthlyNet':'cumNet'];
+        data.cell.styles.textColor=v>=0?[15,110,86]:[163,45,45];
+      }
+    }
+  });
+  doc.save(state.name.replace(/\s+/g,'_')+'_cashflow.pdf');
 }
 
 buildScurveInputs();
 showTab('projects');
-renderProjList();
 </script>
