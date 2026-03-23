@@ -1,0 +1,491 @@
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans,sans-serif);color:var(--color-text-primary);background:var(--color-background-tertiary);font-size:14px}
+.app-header{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:.6rem 1.25rem;display:flex;align-items:center;justify-content:space-between}
+.logo{width:26px;height:26px;background:#185FA5;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo svg{width:14px;height:14px}
+.app-title{font-size:15px;font-weight:500;margin-left:8px}
+.proj-chip{font-size:12px;color:var(--color-text-secondary);margin-left:8px;background:var(--color-background-secondary);padding:2px 8px;border-radius:20px;border:0.5px solid var(--color-border-tertiary)}
+.tabs{display:flex;gap:2px;background:var(--color-background-secondary);border-radius:8px;padding:3px;margin:.75rem 1.25rem 0}
+.tab{flex:1;padding:6px 8px;font-size:13px;cursor:pointer;border:none;background:none;color:var(--color-text-secondary);border-radius:6px;transition:background .15s;text-align:center}
+.tab.active{background:var(--color-background-primary);color:var(--color-text-primary);font-weight:500;border:0.5px solid var(--color-border-tertiary)}
+.content{padding:1rem 1.25rem}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:12px;padding:1rem 1.25rem;margin-bottom:1rem}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem}
+.card-title{font-size:14px;font-weight:500}
+.sec-label{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem}
+.metric-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-bottom:1rem}
+.metric{background:var(--color-background-secondary);border-radius:8px;padding:.625rem .875rem}
+.metric-label{font-size:11px;color:var(--color-text-secondary);margin-bottom:3px}
+.metric-value{font-size:19px;font-weight:500}
+.good{color:#1D9E75}.bad{color:#E24B4A}.neutral{color:var(--color-text-primary)}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:3px 10px;border-radius:20px;margin:0 4px 4px 0}
+.bdot{width:6px;height:6px;border-radius:50%}
+.badge-good{background:#E1F5EE;color:#0F6E56}.badge-good .bdot{background:#1D9E75}
+.badge-bad{background:#FCEBEB;color:#A32D2D}.badge-bad .bdot{background:#E24B4A}
+.badge-warn{background:#FAEEDA;color:#854F0B}.badge-warn .bdot{background:#BA7517}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:7px 8px;font-weight:500;color:var(--color-text-secondary);border-bottom:0.5px solid var(--color-border-tertiary);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+td{padding:7px 8px;border-bottom:0.5px solid var(--color-border-tertiary)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--color-background-secondary)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+input[type=number],input[type=text],select{width:100%;padding:6px 8px;border:0.5px solid var(--color-border-secondary);border-radius:8px;font-size:13px;background:var(--color-background-primary);color:var(--color-text-primary)}
+input[type=number]:focus,input[type=text]:focus{outline:none;box-shadow:0 0 0 2px rgba(55,138,221,.3)}
+.form-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:.875rem}
+.form-label{font-size:12px;color:var(--color-text-secondary);margin-bottom:4px}
+.btn{padding:6px 13px;border:0.5px solid var(--color-border-secondary);border-radius:8px;background:none;color:var(--color-text-primary);cursor:pointer;font-size:13px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.btn:hover{background:var(--color-background-secondary)}
+.btn-primary{background:#185FA5;color:#fff;border-color:transparent}
+.btn-primary:hover{background:#0C447C}
+.btn-danger{background:#FCEBEB;color:#A32D2D;border-color:#F7C1C1}
+.btn-danger:hover{background:#F7C1C1}
+.btn-sm{padding:4px 9px;font-size:12px}
+.btn-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:.75rem;align-items:center}
+.chart-wrap{position:relative;width:100%}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--color-text-secondary);margin-bottom:10px}
+.legend span{display:flex;align-items:center;gap:5px}
+.ldot{width:10px;height:10px;border-radius:2px;display:inline-block}
+.divider{height:0.5px;background:var(--color-border-tertiary);margin:.75rem 0}
+.scurve-grid{display:flex;flex-wrap:wrap;gap:8px}
+.pbar-wrap{height:4px;background:var(--color-background-secondary);border-radius:2px;margin-top:3px}
+.pbar{height:4px;border-radius:2px;background:#185FA5;transition:width .2s}
+.proj-list-item{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:8px;border:0.5px solid var(--color-border-tertiary);margin-bottom:8px;background:var(--color-background-primary);cursor:pointer;transition:border-color .15s}
+.proj-list-item:hover{border-color:var(--color-border-primary)}
+.proj-list-item.active-proj{border-color:#185FA5;border-width:1.5px}
+.proj-name-text{font-weight:500;font-size:14px}
+.proj-meta{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.toast{position:absolute;bottom:16px;right:16px;background:#185FA5;color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+#setup-panel,#data-panel,#dash-panel,#projects-panel{display:none}
+</style>
+
+<div class="app-header">
+  <div style="display:flex;align-items:center">
+    <div class="logo"><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="1.5"><path d="M2 11 L7 2 L12 11 Z"/><line x1="4" y1="7.5" x2="10" y2="7.5"/></svg></div>
+    <span class="app-title">EVM Dashboard</span>
+    <span class="proj-chip" id="header-proj">No project open</span>
+  </div>
+  <div style="display:flex;gap:6px">
+    <button class="btn btn-sm" onclick="saveProject()" id="btn-save" style="display:none">
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="2"/><rect x="5" y="2" width="6" height="4"/><rect x="4" y="9" width="8" height="5"/></svg>Save
+    </button>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab('projects')">Projects</button>
+  <button class="tab" onclick="showTab('setup')">Setup</button>
+  <button class="tab" onclick="showTab('data')">Monthly data</button>
+  <button class="tab" onclick="showTab('dash')">Dashboard</button>
+</div>
+
+<div class="content" style="position:relative">
+
+  <!-- PROJECTS -->
+  <div id="projects-panel">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Projects</span>
+        <button class="btn btn-primary btn-sm" onclick="newProject()">+ New project</button>
+      </div>
+      <div id="proj-list"><div style="color:var(--color-text-secondary);font-size:13px;padding:.5rem 0">No saved projects yet. Create one to get started.</div></div>
+    </div>
+    <div id="import-area" class="card" style="display:none">
+      <div class="card-header"><span class="card-title">Import project (JSON)</span><button class="btn btn-sm" onclick="document.getElementById('import-area').style.display='none'">Cancel</button></div>
+      <textarea id="import-json" style="width:100%;height:100px;padding:8px;border:0.5px solid var(--color-border-secondary);border-radius:8px;font-size:12px;font-family:var(--font-mono);background:var(--color-background-primary);color:var(--color-text-primary);resize:vertical" placeholder="Paste exported JSON here..."></textarea>
+      <div class="btn-bar"><button class="btn btn-primary" onclick="doImport()">Import</button></div>
+    </div>
+  </div>
+
+  <!-- SETUP -->
+  <div id="setup-panel">
+    <div class="card">
+      <div class="card-header"><span class="card-title">Project configuration</span></div>
+      <div class="form-row">
+        <div><div class="form-label">Project name</div><input type="text" id="proj-name" value=""></div>
+        <div><div class="form-label">Budget at completion (BAC) — hours</div><input type="number" id="bac" value="1000"></div>
+        <div><div class="form-label">Planned duration (months)</div><input type="number" id="duration" min="1" max="60" value="12" onchange="buildScurveInputs()"></div>
+      </div>
+      <div class="divider"></div>
+      <div class="sec-label">Monthly planned % — cumulative S-curve baseline</div>
+      <div class="scurve-grid" id="scurve-inputs"></div>
+      <div class="btn-bar">
+        <button class="btn btn-primary" onclick="saveSetup()">Save setup &amp; go to data</button>
+        <button class="btn" onclick="generateLinear()">Fill linear</button>
+        <button class="btn" onclick="generateScurve()">Fill S-curve</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DATA -->
+  <div id="data-panel">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Monthly actuals</span>
+        <button class="btn btn-sm" onclick="exportDataPDF()">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13h10M8 2v8M5 7l3 3 3-3"/></svg>Export PDF
+        </button>
+      </div>
+      <div style="overflow-x:auto">
+        <table><thead><tr>
+          <th>Month</th><th class="num">Planned % (cum)</th><th class="num">Physical % (cum)</th><th class="num">Actual hrs (cum)</th><th class="num">EV preview</th>
+        </tr></thead><tbody id="data-tbody"></tbody></table>
+      </div>
+      <div class="btn-bar">
+        <button class="btn btn-primary" onclick="calcAndShow()">Calculate &amp; view dashboard</button>
+        <button class="btn" onclick="saveProject()">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="2"/><rect x="5" y="2" width="6" height="4"/><rect x="4" y="9" width="8" height="5"/></svg>Save progress
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dash-panel">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:.875rem">
+      <div id="status-badges"></div>
+      <button class="btn btn-sm" onclick="exportDashPDF()">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13h10M8 2v8M5 7l3 3 3-3"/></svg>Export PDF
+      </button>
+    </div>
+    <div class="metric-grid" id="kpi-grid"></div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Earned value S-curve</span></div>
+      <div class="legend">
+        <span><span class="ldot" style="background:#378ADD"></span>PV</span>
+        <span><span class="ldot" style="background:#1D9E75"></span>EV</span>
+        <span><span class="ldot" style="background:#D85A30"></span>AC</span>
+      </div>
+      <div class="chart-wrap" style="height:250px"><canvas id="evChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Performance indices (CPI &amp; SPI)</span></div>
+      <div class="legend">
+        <span><span class="ldot" style="background:#1D9E75"></span>CPI</span>
+        <span><span class="ldot" style="background:#378ADD"></span>SPI</span>
+        <span><span class="ldot" style="background:#B4B2A9"></span>1.0</span>
+      </div>
+      <div class="chart-wrap" style="height:190px"><canvas id="indexChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Variance (CV &amp; SV)</span></div>
+      <div class="legend">
+        <span><span class="ldot" style="background:#1D9E75"></span>CV</span>
+        <span><span class="ldot" style="background:#378ADD"></span>SV</span>
+      </div>
+      <div class="chart-wrap" style="height:190px"><canvas id="varChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Period detail</span></div>
+      <div style="overflow-x:auto"><table><thead><tr>
+        <th>Month</th><th class="num">PV</th><th class="num">EV</th><th class="num">AC</th><th class="num">SV</th><th class="num">CV</th><th class="num">SPI</th><th class="num">CPI</th>
+      </tr></thead><tbody id="detail-tbody"></tbody></table></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+let state={id:null,name:'',bac:1000,duration:12,planned:[],actuals:[]};
+let evChart,indexChart,varChart;
+let lastCalc={labels:[],pv:[],ev:[],ac:[],sv:[],cv:[],spi:[],cpi:[],kpis:{}};
+
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),2200);
+}
+
+function showTab(t){
+  ['projects','setup','data','dash'].forEach((s,i)=>{
+    document.querySelectorAll('.tab')[i].classList.toggle('active',s===t);
+    document.getElementById(s+'-panel').style.display=s===t?'block':'none';
+  });
+  document.getElementById('btn-save').style.display=state.id?'flex':'none';
+}
+
+function newProject(){
+  state={id:'proj_'+Date.now(),name:'',bac:1000,duration:12,planned:[],actuals:[]};
+  document.getElementById('proj-name').value='';
+  document.getElementById('bac').value=1000;
+  document.getElementById('duration').value=12;
+  buildScurveInputs();
+  document.getElementById('header-proj').textContent='New project';
+  showTab('setup');
+}
+
+function buildScurveInputs(){
+  const d=+document.getElementById('duration').value||12;
+  const old=state.planned.slice();
+  const c=document.getElementById('scurve-inputs');c.innerHTML='';
+  for(let i=0;i<d;i++){
+    const v=old[i]!==undefined?old[i]:Math.round((i+1)/d*100);
+    const w=document.createElement('div');
+    w.style.cssText='display:flex;flex-direction:column;align-items:center;gap:3px;min-width:56px';
+    w.innerHTML=`<span style="font-size:11px;color:var(--color-text-secondary)">M${i+1}</span>
+      <input type="number" min="0" max="100" style="width:56px;text-align:right" value="${v}" oninput="updateBar(this,${i})">
+      <div class="pbar-wrap" style="width:56px"><div class="pbar" id="bar${i}" style="width:${v}%"></div></div>`;
+    c.appendChild(w);
+  }
+}
+
+function updateBar(inp,i){const b=document.getElementById('bar'+i);if(b)b.style.width=Math.min(100,Math.max(0,+inp.value||0))+'%';}
+function generateLinear(){const d=+document.getElementById('duration').value||12;document.querySelectorAll('#scurve-inputs input').forEach((inp,i)=>{inp.value=Math.round((i+1)/d*100);updateBar(inp,i);});}
+function generateScurve(){
+  const d=+document.getElementById('duration').value||12;
+  const s=v=>1/(1+Math.exp(-8*(v-.5)));
+  document.querySelectorAll('#scurve-inputs input').forEach((inp,i)=>{
+    const x=(i+1)/d;inp.value=Math.round((s(x)-s(0))/(s(1)-s(0))*100);updateBar(inp,i);
+  });
+}
+
+function saveSetup(){
+  const nm=document.getElementById('proj-name').value.trim();
+  if(!nm){alert('Please enter a project name.');return;}
+  state.name=nm;
+  state.bac=+document.getElementById('bac').value||1000;
+  state.duration=+document.getElementById('duration').value||12;
+  state.planned=Array.from(document.querySelectorAll('#scurve-inputs input')).map(i=>+i.value||0);
+  document.getElementById('header-proj').textContent=state.name;
+  buildDataTable();
+  showTab('data');
+}
+
+function buildDataTable(){
+  const tbody=document.getElementById('data-tbody');tbody.innerHTML='';
+  for(let i=0;i<state.duration;i++){
+    const a=state.actuals[i]||{pct:null,ac:null};
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>Month ${i+1}</td>
+      <td class="num">${state.planned[i]??'—'}%</td>
+      <td class="num"><input type="number" min="0" max="100" style="width:78px;text-align:right" placeholder="—" value="${a.pct!==null&&a.pct!==undefined?a.pct:''}" id="pct${i}" oninput="upEV(${i})"></td>
+      <td class="num"><input type="number" min="0" style="width:88px;text-align:right" placeholder="—" value="${a.ac!==null&&a.ac!==undefined?a.ac:''}" id="ac${i}"></td>
+      <td class="num" id="evprev${i}" style="color:var(--color-text-secondary);font-size:12px">${a.pct!==null&&a.pct!==undefined?((a.pct/100)*state.bac).toFixed(0):''}</td>`;
+    tbody.appendChild(tr);
+  }
+}
+
+function upEV(i){const v=document.getElementById('pct'+i).value;const el=document.getElementById('evprev'+i);if(el)el.textContent=v!==''?((+v/100)*state.bac).toFixed(0):'';}
+
+function readActuals(){
+  const rows=[];
+  for(let i=0;i<state.duration;i++){
+    const pe=document.getElementById('pct'+i),ae=document.getElementById('ac'+i);
+    rows.push({pct:pe&&pe.value!==''?+pe.value:null,ac:ae&&ae.value!==''?+ae.value:null});
+  }
+  return rows;
+}
+
+function calcAndShow(){
+  state.actuals=readActuals();
+  const rows=state.actuals;
+  let lastValid=-1;
+  rows.forEach((r,i)=>{if(r.pct!==null&&r.ac!==null)lastValid=i;});
+  const labels=[],pvA=[],evA=[],acA=[],spiA=[],cpiA=[],svA=[],cvA=[];
+  for(let i=0;i<=lastValid;i++){
+    labels.push('M'+(i+1));
+    const pv=(state.planned[i]/100)*state.bac,ev=(rows[i].pct/100)*state.bac,ac=rows[i].ac;
+    pvA.push(+pv.toFixed(1));evA.push(+ev.toFixed(1));acA.push(+ac.toFixed(1));
+    spiA.push(pv>0?+(ev/pv).toFixed(3):null);
+    cpiA.push(ac>0?+(ev/ac).toFixed(3):null);
+    svA.push(+(ev-pv).toFixed(1));cvA.push(+(ev-ac).toFixed(1));
+  }
+  const n=pvA.length;
+  const curEV=n?evA[n-1]:0,curAC=n?acA[n-1]:0,curPV=n?pvA[n-1]:0;
+  const curCPI=n&&curAC>0?curEV/curAC:1,curSPI=n&&curPV>0?curEV/curPV:1;
+  const eac=curCPI>0?+(state.bac/curCPI).toFixed(1):state.bac;
+  const vac=+(state.bac-eac).toFixed(1),etc=+(eac-curAC).toFixed(1);
+  const kpis={curEV,curAC,curPV,curCPI,curSPI,eac,vac,etc,cv:n?cvA[n-1]:0,sv:n?svA[n-1]:0,bac:state.bac};
+  lastCalc={labels,pv:pvA,ev:evA,ac:acA,sv:svA,cv:cvA,spi:spiA,cpi:cpiA,kpis};
+  renderKPIs(kpis);renderBadges(kpis);renderCharts(labels,pvA,evA,acA,spiA,cpiA,svA,cvA);renderDetail(labels,pvA,evA,acA,svA,cvA,spiA,cpiA);
+  showTab('dash');
+}
+
+function renderKPIs(d){
+  const fmt=v=>v.toLocaleString(undefined,{maximumFractionDigits:1}),fi=v=>v!==null?v.toFixed(2):'—',sg=v=>v>=0?'+':'';
+  document.getElementById('kpi-grid').innerHTML=[
+    {l:'EV',v:fmt(d.curEV)+' h',c:'neutral'},{l:'PV',v:fmt(d.curPV)+' h',c:'neutral'},{l:'AC',v:fmt(d.curAC)+' h',c:'neutral'},
+    {l:'CPI',v:fi(d.curCPI),c:d.curCPI>=1?'good':'bad'},{l:'SPI',v:fi(d.curSPI),c:d.curSPI>=1?'good':'bad'},
+    {l:'CV',v:sg(d.cv)+fmt(d.cv)+' h',c:d.cv>=0?'good':'bad'},{l:'SV',v:sg(d.sv)+fmt(d.sv)+' h',c:d.sv>=0?'good':'bad'},
+    {l:'EAC',v:fmt(d.eac)+' h',c:'neutral'},{l:'VAC',v:sg(d.vac)+fmt(d.vac)+' h',c:d.vac>=0?'good':'bad'},
+    {l:'ETC',v:fmt(d.etc)+' h',c:'neutral'},{l:'BAC',v:fmt(d.bac)+' h',c:'neutral'},
+    {l:'Overrun',v:d.vac<0?fmt(Math.abs(d.vac))+' h':'On budget',c:d.vac<0?'bad':'good'},
+  ].map(it=>`<div class="metric"><div class="metric-label">${it.l}</div><div class="metric-value ${it.c}">${it.v}</div></div>`).join('');
+}
+
+function renderBadges(d){
+  const items=[
+    d.curCPI>=1?['good','Cost on budget']:['bad',`CPI ${d.curCPI.toFixed(2)}`],
+    d.curSPI>=1?['good','Schedule on time']:['warn',`SPI ${d.curSPI.toFixed(2)}`],
+    d.vac>=0?['good','No overrun']:['bad',`Overrun ${Math.abs(d.vac).toFixed(0)} h`],
+  ];
+  document.getElementById('status-badges').innerHTML=items.map(([t,txt])=>`<span class="badge badge-${t}"><span class="bdot"></span>${txt}</span>`).join('');
+}
+
+function dc(r){if(r)r.destroy();}
+function renderCharts(labels,pv,ev,ac,spi,cpi,sv,cv){
+  dc(evChart);dc(indexChart);dc(varChart);
+  const gc='rgba(128,128,128,0.12)',f={size:11},tk={font:f,autoSkip:false,maxRotation:0};
+  evChart=new Chart(document.getElementById('evChart'),{type:'line',data:{labels,datasets:[
+    {data:pv,borderColor:'#378ADD',backgroundColor:'rgba(55,138,221,0.07)',tension:.35,pointRadius:3,fill:true},
+    {data:ev,borderColor:'#1D9E75',backgroundColor:'rgba(29,158,117,0.07)',tension:.35,pointRadius:3,fill:true},
+    {data:ac,borderColor:'#D85A30',tension:.35,pointRadius:3,borderDash:[5,3]},
+  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:tk,grid:{color:gc}},y:{ticks:{font:f,callback:v=>v.toLocaleString()},grid:{color:gc}}}}});
+  indexChart=new Chart(document.getElementById('indexChart'),{type:'line',data:{labels,datasets:[
+    {data:cpi,borderColor:'#1D9E75',tension:.35,pointRadius:3},
+    {data:spi,borderColor:'#378ADD',tension:.35,pointRadius:3},
+    {data:labels.map(()=>1),borderColor:'#B4B2A9',borderDash:[4,3],pointRadius:0},
+  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:tk,grid:{color:gc}},y:{ticks:{font:f,callback:v=>v.toFixed(2)},grid:{color:gc},min:.4}}}});
+  varChart=new Chart(document.getElementById('varChart'),{type:'bar',data:{labels,datasets:[
+    {data:cv,backgroundColor:cv.map(v=>v>=0?'rgba(29,158,117,.7)':'rgba(226,75,74,.7)'),borderRadius:3},
+    {data:sv,backgroundColor:sv.map(v=>v>=0?'rgba(55,138,221,.7)':'rgba(186,117,23,.7)'),borderRadius:3},
+  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:tk,grid:{color:gc}},y:{ticks:{font:f,callback:v=>v.toLocaleString()},grid:{color:gc}}}}});
+}
+
+function renderDetail(labels,pv,ev,ac,sv,cv,spi,cpi){
+  const fmt=v=>v!==null?v.toLocaleString(undefined,{maximumFractionDigits:1}):'—',fi=v=>v!==null?v.toFixed(2):'—',cs=v=>v>=0?'color:#1D9E75':'color:#E24B4A';
+  document.getElementById('detail-tbody').innerHTML=labels.map((l,i)=>`<tr>
+    <td>${l}</td><td class="num">${fmt(pv[i])}</td><td class="num">${fmt(ev[i])}</td><td class="num">${fmt(ac[i])}</td>
+    <td class="num" style="${cs(sv[i])}">${(sv[i]>=0?'+':'')+fmt(sv[i])}</td>
+    <td class="num" style="${cs(cv[i])}">${(cv[i]>=0?'+':'')+fmt(cv[i])}</td>
+    <td class="num" style="${cs((spi[i]||0)-1)}">${fi(spi[i])}</td>
+    <td class="num" style="${cs((cpi[i]||0)-1)}">${fi(cpi[i])}</td>
+  </tr>`).join('');
+}
+
+async function saveProject(){
+  if(!state.name){alert('Set up the project first.');return;}
+  state.actuals=readActuals();
+  try{
+    await window.storage.set(state.id,JSON.stringify(state));
+    toast('Project saved');
+    renderProjList();
+  }catch(e){toast('Save failed: '+e.message);}
+}
+
+async function loadAllProjects(){
+  try{
+    const res=await window.storage.list('proj_');
+    return res&&res.keys?res.keys:[];
+  }catch(e){return[];}
+}
+
+async function renderProjList(){
+  const keys=await loadAllProjects();
+  const el=document.getElementById('proj-list');
+  if(!keys.length){el.innerHTML='<div style="color:var(--color-text-secondary);font-size:13px;padding:.5rem 0">No saved projects yet. Click "+ New project" to create one.</div>';return;}
+  const items=await Promise.all(keys.map(async k=>{
+    try{const r=await window.storage.get(k);return r?JSON.parse(r.value):null;}catch(e){return null;}
+  }));
+  el.innerHTML=items.filter(Boolean).sort((a,b)=>a.name.localeCompare(b.name)).map(p=>`
+    <div class="proj-list-item ${state.id===p.id?'active-proj':''}" onclick="openProject('${p.id}')">
+      <div>
+        <div class="proj-name-text">${p.name}</div>
+        <div class="proj-meta">BAC: ${p.bac} hrs &nbsp;|&nbsp; ${p.duration} months &nbsp;|&nbsp; ${p.actuals.filter(a=>a.pct!==null).length} months entered</div>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-sm" onclick="event.stopPropagation();exportProjectJSON('${p.id}')">Export JSON</button>
+        <button class="btn btn-sm btn-danger" onclick="event.stopPropagation();deleteProject('${p.id}')">Delete</button>
+      </div>
+    </div>`).join('');
+}
+
+async function openProject(id){
+  try{
+    const r=await window.storage.get(id);
+    if(!r)return;
+    state=JSON.parse(r.value);
+    document.getElementById('proj-name').value=state.name;
+    document.getElementById('bac').value=state.bac;
+    document.getElementById('duration').value=state.duration;
+    buildScurveInputs();
+    const ins=document.querySelectorAll('#scurve-inputs input');
+    ins.forEach((inp,i)=>{if(state.planned[i]!==undefined){inp.value=state.planned[i];updateBar(inp,i);}});
+    document.getElementById('header-proj').textContent=state.name;
+    buildDataTable();
+    document.getElementById('btn-save').style.display='flex';
+    if(state.actuals.some(a=>a.pct!==null)) calcAndShow(); else showTab('data');
+    renderProjList();
+  }catch(e){toast('Load failed: '+e.message);}
+}
+
+async function deleteProject(id){
+  if(!confirm('Delete this project?'))return;
+  try{await window.storage.delete(id);if(state.id===id)state={id:null,name:'',bac:1000,duration:12,planned:[],actuals:[]};toast('Deleted');renderProjList();}
+  catch(e){toast('Delete failed');}
+}
+
+async function exportProjectJSON(id){
+  try{
+    const r=await window.storage.get(id);
+    if(!r)return;
+    const blob=new Blob([r.value],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download=(JSON.parse(r.value).name||'project').replace(/\s+/g,'_')+'.json';a.click();
+  }catch(e){toast('Export failed');}
+}
+
+function doImport(){
+  try{
+    const p=JSON.parse(document.getElementById('import-json').value);
+    if(!p.name||!p.bac)throw new Error('Invalid format');
+    p.id='proj_'+Date.now();
+    state=p;
+    window.storage.set(p.id,JSON.stringify(p)).then(()=>{toast('Imported: '+p.name);document.getElementById('import-area').style.display='none';renderProjList();});
+  }catch(e){alert('Could not parse JSON: '+e.message);}
+}
+
+function exportDataPDF(){
+  const{jsPDF}=window.jspdf;
+  const doc=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+  doc.setFontSize(13);doc.setFont('helvetica','bold');doc.text(`${state.name} — Monthly data`,14,14);
+  doc.setFontSize(9);doc.setFont('helvetica','normal');doc.setTextColor(120);
+  doc.text(`Exported ${new Date().toLocaleDateString()}  |  BAC: ${state.bac} hrs  |  ${state.duration} months`,14,21);
+  doc.setTextColor(0);
+  const body=[];
+  for(let i=0;i<state.duration;i++){
+    const a=state.actuals[i]||{pct:null,ac:null};
+    const ev=a.pct!==null?((a.pct/100)*state.bac).toFixed(1):'—';
+    body.push([`Month ${i+1}`,state.planned[i]+'%',a.pct!==null?a.pct+'%':'—',a.ac!==null?a.ac:'—',ev]);
+  }
+  doc.autoTable({startY:26,head:[['Month','Planned % (cum)','Physical % (cum)','Actual hrs (cum)','EV (hrs)']],body,styles:{fontSize:9},headStyles:{fillColor:[24,95,165],textColor:255,fontStyle:'bold'},alternateRowStyles:{fillColor:[245,248,252]}});
+  doc.save(`${state.name.replace(/\s+/g,'_')}_data.pdf`);
+}
+
+function exportDashPDF(){
+  const{jsPDF}=window.jspdf;
+  const d=lastCalc.kpis;
+  const fmt=v=>v.toLocaleString(undefined,{maximumFractionDigits:1}),fi=v=>v!==null?v.toFixed(2):'—',sg=v=>v>=0?'+':'';
+  const doc=new jsPDF({unit:'mm',format:'a4'});
+  doc.setFontSize(13);doc.setFont('helvetica','bold');doc.text(`${state.name} — EVM Dashboard`,14,14);
+  doc.setFontSize(9);doc.setFont('helvetica','normal');doc.setTextColor(120);
+  doc.text(`Exported ${new Date().toLocaleDateString()}  |  BAC: ${state.bac} hrs`,14,21);
+  doc.setTextColor(0);
+  doc.setFontSize(10);doc.setFont('helvetica','bold');doc.text('Key performance indicators',14,30);
+  doc.autoTable({startY:34,body:[
+    ['Earned Value (EV)',fmt(d.curEV)+' hrs','Planned Value (PV)',fmt(d.curPV)+' hrs'],
+    ['Actual Cost (AC)',fmt(d.curAC)+' hrs','BAC',fmt(d.bac)+' hrs'],
+    ['CPI',fi(d.curCPI),'SPI',fi(d.curSPI)],
+    ['Cost Variance (CV)',sg(d.cv)+fmt(d.cv)+' hrs','Schedule Variance (SV)',sg(d.sv)+fmt(d.sv)+' hrs'],
+    ['EAC',fmt(d.eac)+' hrs','VAC',sg(d.vac)+fmt(d.vac)+' hrs'],
+    ['ETC',fmt(d.etc)+' hrs','',''],
+  ],styles:{fontSize:9},columnStyles:{0:{fontStyle:'bold',cellWidth:55},1:{cellWidth:35},2:{fontStyle:'bold',cellWidth:55},3:{cellWidth:35}},theme:'grid'});
+  let y=doc.lastAutoTable.finalY+8;
+  doc.setFontSize(10);doc.setFont('helvetica','bold');doc.text('Period detail',14,y);
+  doc.autoTable({startY:y+4,head:[['Month','PV','EV','AC','SV','CV','SPI','CPI']],
+    body:lastCalc.labels.map((l,i)=>[l,lastCalc.pv[i]?.toFixed(1),lastCalc.ev[i]?.toFixed(1),lastCalc.ac[i]?.toFixed(1),
+      (lastCalc.sv[i]>=0?'+':'')+lastCalc.sv[i]?.toFixed(1),(lastCalc.cv[i]>=0?'+':'')+lastCalc.cv[i]?.toFixed(1),
+      lastCalc.spi[i]?.toFixed(2),lastCalc.cpi[i]?.toFixed(2)]),
+    styles:{fontSize:8},headStyles:{fillColor:[24,95,165],textColor:255,fontStyle:'bold'},alternateRowStyles:{fillColor:[245,248,252]}});
+  doc.save(`${state.name.replace(/\s+/g,'_')}_dashboard.pdf`);
+}
+
+buildScurveInputs();
+showTab('projects');
+renderProjList();
+</script>
