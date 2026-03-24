@@ -16,8 +16,8 @@ body{font-family:var(--font-sans,sans-serif);color:#1e2a3a;background:#f0f4f8;fo
 .card-title{font-size:14px;font-weight:600;color:#1e2a3a}
 .sec-label{font-size:11px;font-weight:600;color:#6b7a8d;text-transform:uppercase;letter-spacing:.07em;margin-bottom:.5rem}
 .metric-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:10px;margin-bottom:1.1rem}
-.metric{background:#f4f8fd;border:1px solid #dce4ef;border-radius:9px;padding:.7rem 1rem;border-left:3px solid #378ADD}
-.metric-label{font-size:11px;color:#6b7a8d;margin-bottom:4px;font-weight:500}
+.metric{background:#f4f8fd;border:1px solid #dce4ef;border-radius:9px;padding:.7rem 1rem;border-left:3px solid #378ADD;position:relative;cursor:default}
+.metric-label{font-size:11px;color:#6b7a8d;margin-bottom:4px;font-weight:500;display:flex;align-items:center;gap:4px}
 .metric-value{font-size:18px;font-weight:600}
 .good{color:#1D9E75}.bad{color:#D94F4F}.neutral{color:#1e2a3a}
 .badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:4px 11px;border-radius:20px;margin:0 5px 5px 0;font-weight:500;border:1px solid transparent}
@@ -64,8 +64,14 @@ input[type=number]:focus,input[type=text]:focus{outline:none;border-color:#378AD
 .toast.show{opacity:1}
 .info-box{background:#eaf4fd;border:1px solid #b5d4f4;border-radius:9px;padding:.8rem 1.1rem;font-size:13px;color:#185FA5;margin-bottom:1.1rem;line-height:1.6}
 .section-divider{font-size:11px;font-weight:700;color:#378ADD;text-transform:uppercase;letter-spacing:.08em;padding:.4rem 0 .6rem;border-bottom:2px solid #dce4ef;margin-bottom:.875rem}
-#setup-panel,#data-panel,#dash-panel,#cf-panel,#projects-panel{display:none}
 .page-title{font-size:18px;font-weight:700;color:#1e2a3a;margin-bottom:1rem}
+/* Tooltip */
+.tip-icon{display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;border-radius:50%;background:#c9d4e3;color:#4a5568;font-size:9px;font-weight:700;cursor:help;flex-shrink:0;line-height:1}
+.tip-wrap{position:relative;display:inline-flex;align-items:center}
+.tip-wrap:hover .tip-box{display:block}
+.tip-box{display:none;position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#1e2a3a;color:#fff;font-size:11px;padding:6px 10px;border-radius:7px;white-space:nowrap;z-index:50;line-height:1.5;font-weight:400;max-width:220px;white-space:normal;text-align:left;min-width:160px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.tip-box::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:#1e2a3a}
+#setup-panel,#data-panel,#dash-panel,#cf-panel,#projects-panel{display:none}
 </style>
 
 <div class="app-header">
@@ -88,9 +94,7 @@ input[type=number]:focus,input[type=text]:focus{outline:none;border-color:#378AD
 <!-- PROJECTS -->
 <div id="projects-panel">
   <div class="page-title">Projects</div>
-  <div class="info-box">
-    Projects save as <strong>.evm</strong> files to your local Downloads folder — nothing is sent to any server. Use <strong>Load project</strong> to reopen a saved file anytime.
-  </div>
+  <div class="info-box">Projects save as <strong>.evm</strong> files to your local Downloads folder — nothing sent to any server. Use <strong>Load .evm file</strong> to reopen anytime.</div>
   <div class="card">
     <div class="card-header">
       <span class="card-title">Your projects</span>
@@ -102,7 +106,7 @@ input[type=number]:focus,input[type=text]:focus{outline:none;border-color:#378AD
         <button class="btn btn-primary btn-sm" onclick="newProject()">+ New project</button>
       </div>
     </div>
-    <div id="proj-list"><div style="color:#6b7a8d;font-size:13px;padding:.5rem 0">No projects loaded. Create one or load a saved <strong>.evm</strong> file.</div></div>
+    <div id="proj-list"><div style="color:#6b7a8d;font-size:13px;padding:.5rem 0">No projects. Create one or load a saved <strong>.evm</strong> file.</div></div>
   </div>
 </div>
 
@@ -151,9 +155,7 @@ input[type=number]:focus,input[type=text]:focus{outline:none;border-color:#378AD
         <th>Month</th><th class="num">Planned % (cum)</th><th class="num">Physical % (cum)</th><th class="num">Actual hrs (cum)</th><th class="num">EV preview</th>
       </tr></thead><tbody id="data-tbody"></tbody></table>
     </div>
-    <div class="btn-bar">
-      <button class="btn btn-primary" onclick="calcAndShow()">Calculate &amp; view dashboard</button>
-    </div>
+    <div class="btn-bar"><button class="btn btn-primary" onclick="calcAndShow()">Calculate &amp; view dashboard</button></div>
   </div>
 </div>
 
@@ -172,8 +174,7 @@ input[type=number]:focus,input[type=text]:focus{outline:none;border-color:#378AD
     </div>
   </div>
   <div class="metric-grid" id="kpi-grid"></div>
-  <div class="card">
-    <div class="card-header"><span class="card-title">Earned value S-curve</span></div>
+  <div class="card"><div class="card-header"><span class="card-title">Earned value S-curve</span></div>
     <div class="legend">
       <span><span class="ldot" style="background:#378ADD"></span>PV – planned value</span>
       <span><span class="ldot" style="background:#1D9E75"></span>EV – earned value</span>
@@ -181,8 +182,7 @@ input[type=number]:focus,input[type=text]:focus{outline:none;border-color:#378AD
     </div>
     <div class="chart-wrap" style="height:250px"><canvas id="evChart"></canvas></div>
   </div>
-  <div class="card">
-    <div class="card-header"><span class="card-title">Performance indices</span></div>
+  <div class="card"><div class="card-header"><span class="card-title">Performance indices</span></div>
     <div class="legend">
       <span><span class="ldot" style="background:#1D9E75"></span>CPI</span>
       <span><span class="ldot" style="background:#378ADD"></span>SPI</span>
@@ -190,16 +190,14 @@ input[type=number]:focus,input[type=text]:focus{outline:none;border-color:#378AD
     </div>
     <div class="chart-wrap" style="height:190px"><canvas id="indexChart"></canvas></div>
   </div>
-  <div class="card">
-    <div class="card-header"><span class="card-title">Variance (CV &amp; SV)</span></div>
+  <div class="card"><div class="card-header"><span class="card-title">Variance (CV &amp; SV)</span></div>
     <div class="legend">
       <span><span class="ldot" style="background:#1D9E75"></span>CV – cost variance</span>
       <span><span class="ldot" style="background:#378ADD"></span>SV – schedule variance</span>
     </div>
     <div class="chart-wrap" style="height:190px"><canvas id="varChart"></canvas></div>
   </div>
-  <div class="card">
-    <div class="card-header"><span class="card-title">Period detail</span></div>
+  <div class="card"><div class="card-header"><span class="card-title">Period detail</span></div>
     <div style="overflow-x:auto"><table><thead><tr>
       <th>Month</th><th class="num">PV</th><th class="num">EV</th><th class="num">AC</th><th class="num">SV</th><th class="num">CV</th><th class="num">SPI</th><th class="num">CPI</th>
     </tr></thead><tbody id="detail-tbody"></tbody></table></div>
@@ -212,11 +210,11 @@ input[type=number]:focus,input[type=text]:focus{outline:none;border-color:#378AD
   <div class="card">
     <div class="section-divider">Cost breakdown</div>
     <div class="form-row">
-      <div><div class="form-label">Labour rate ($/hr) — from setup</div><input type="number" id="cf-labour-rate" value="75"></div>
-      <div><div class="form-label">Total material cost ($)</div><input type="number" id="cf-material" value="0" placeholder="e.g. 200000"></div>
+      <div><div class="form-label">Labour rate ($/hr)</div><input type="number" id="cf-labour-rate" value="75"></div>
+      <div><div class="form-label">Total material cost ($)</div><input type="number" id="cf-material" value="0"></div>
       <div><div class="form-label">Material distribution</div>
         <select id="cf-mat-dist" style="padding:7px 9px;border:1px solid #c9d4e3;border-radius:7px;font-size:13px;background:#fff;color:#1e2a3a;width:100%">
-          <option value="scurve">Follow S-curve (same as progress)</option>
+          <option value="scurve">Follow S-curve</option>
           <option value="linear">Spread evenly</option>
           <option value="early">Front-loaded (60% first half)</option>
         </select>
@@ -228,18 +226,13 @@ input[type=number]:focus,input[type=text]:focus{outline:none;border-color:#378AD
       <div><div class="form-label">Retention % (held by client)</div><input type="number" id="cf-retention" value="5" min="0" max="100"></div>
       <div><div class="form-label">Retention release (month #)</div><input type="number" id="cf-ret-release" value="" placeholder="e.g. 14"></div>
     </div>
-    <div class="btn-bar">
-      <button class="btn btn-primary" onclick="buildCashflow()">Generate cashflow</button>
-    </div>
+    <div class="btn-bar"><button class="btn btn-primary" onclick="buildCashflow()">Generate cashflow</button></div>
   </div>
 
   <div id="cf-results" style="display:none">
     <div class="metric-grid" id="cf-kpis"></div>
-
     <div class="card">
-      <div class="card-header">
-        <span class="card-title">Monthly cashflow chart</span>
-      </div>
+      <div class="card-header"><span class="card-title">Monthly cashflow chart</span></div>
       <div class="legend">
         <span><span class="ldot" style="background:#1D9E75"></span>Revenue received</span>
         <span><span class="ldot" style="background:#D85A30"></span>Total cost outflow</span>
@@ -257,36 +250,30 @@ input[type=number]:focus,input[type=text]:focus{outline:none;border-color:#378AD
       </div>
       <div style="overflow-x:auto">
         <table><thead><tr>
-          <th>Month</th>
-          <th class="num">Progress %</th>
-          <th class="num">Invoice (earned)</th>
-          <th class="num">Retention held</th>
-          <th class="num">Net invoice paid</th>
-          <th class="num">Labour cost</th>
-          <th class="num">Material cost</th>
-          <th class="num">Total cost</th>
-          <th class="num">Monthly net</th>
-          <th class="num">Cumulative net</th>
+          <th>Month</th><th class="num">Progress %</th><th class="num">Invoice (earned)</th><th class="num">Retention held</th>
+          <th class="num">Cash received</th><th class="num">Labour cost</th><th class="num">Material cost</th>
+          <th class="num">Total cost</th><th class="num">Monthly net</th><th class="num">Cumulative net</th>
         </tr></thead><tbody id="cf-tbody-internal"></tbody></table>
       </div>
     </div>
 
     <div class="card">
       <div class="card-header">
-        <span class="card-title">Client invoice report</span>
+        <span class="card-title">Project forecasted cashflow</span>
         <button class="btn btn-sm" onclick="exportCfPDF('client')">
           <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="2"/><line x1="5" y1="6" x2="11" y2="6"/><line x1="5" y1="9" x2="9" y2="9"/></svg>Export PDF
         </button>
       </div>
+      <div class="legend" style="margin-bottom:8px">
+        <span><span class="ldot" style="background:#378ADD"></span>Cumulative progress % (S-curve)</span>
+        <span><span class="ldot" style="background:#1D9E75"></span>Cumulative invoiced ($)</span>
+      </div>
+      <div class="chart-wrap" style="height:220px;margin-bottom:1rem"><canvas id="clientScurveChart"></canvas></div>
       <div style="overflow-x:auto">
         <table><thead><tr>
-          <th>Month</th>
-          <th class="num">Monthly progress %</th>
-          <th class="num">Cumulative progress %</th>
-          <th class="num">Monthly invoice</th>
-          <th class="num">Retention held</th>
-          <th class="num">Net amount due</th>
-          <th class="num">Cumulative invoiced</th>
+          <th>Month</th><th class="num">Monthly progress %</th><th class="num">Cumulative %</th>
+          <th class="num">Monthly invoice</th><th class="num">Retention held</th>
+          <th class="num">Net amount due</th><th class="num">Cumulative invoiced</th>
         </tr></thead><tbody id="cf-tbody-client"></tbody></table>
       </div>
     </div>
@@ -301,17 +288,47 @@ input[type=number]:focus,input[type=text]:focus{outline:none;border-color:#378AD
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
 const FILE_MAGIC='EVM_DASHBOARD_V1';
+
+const ABBREV={
+  EV:'Earned Value — budgeted cost of work performed so far',
+  PV:'Planned Value — budgeted cost of work scheduled to date',
+  AC:'Actual Cost — actual cost incurred to date',
+  CPI:'Cost Performance Index — EV÷AC. >1 = under budget',
+  SPI:'Schedule Performance Index — EV÷PV. >1 = ahead of schedule',
+  CV:'Cost Variance — EV minus AC. Negative = over budget',
+  SV:'Schedule Variance — EV minus PV. Negative = behind schedule',
+  EAC:'Estimate at Completion — projected total cost (BAC÷CPI)',
+  VAC:'Variance at Completion — BAC minus EAC. Negative = projected overrun',
+  ETC:'Estimate to Complete — remaining cost to finish (EAC minus AC)',
+  BAC:'Budget at Completion — total planned budget in hours',
+};
+
+const ABBREV_LIST=[
+  ['BAC','Budget at Completion','Total planned budget (hours or cost)'],
+  ['PV','Planned Value','Budgeted cost of work scheduled to date'],
+  ['EV','Earned Value','Budgeted cost of work actually performed'],
+  ['AC','Actual Cost','Real cost incurred to date'],
+  ['CPI','Cost Performance Index','EV ÷ AC. Value >1 means under budget'],
+  ['SPI','Schedule Performance Index','EV ÷ PV. Value >1 means ahead of schedule'],
+  ['CV','Cost Variance','EV − AC. Negative = over budget'],
+  ['SV','Schedule Variance','EV − PV. Negative = behind schedule'],
+  ['EAC','Estimate at Completion','Projected total cost at completion = BAC ÷ CPI'],
+  ['ETC','Estimate to Complete','Remaining cost to finish = EAC − AC'],
+  ['VAC','Variance at Completion','BAC − EAC. Negative = projected overrun'],
+];
+
+function tipHTML(abbr){
+  const desc=ABBREV[abbr]||abbr;
+  return `<span class="tip-wrap"><span class="tip-icon">?</span><span class="tip-box"><strong>${abbr}</strong><br>${desc}</span></span>`;
+}
+
 let projects=[],activeIdx=-1;
 let state={name:'',contractValue:0,bac:1000,duration:12,costRate:75,planned:[],actuals:[]};
-let evChart,indexChart,varChart,cfChart;
+let evChart,indexChart,varChart,cfChart,clientScurveChart;
 let lastCalc={labels:[],pv:[],ev:[],ac:[],sv:[],cv:[],spi:[],cpi:[],kpis:{}};
 let cfData=[];
 
-function toast(msg){
-  const el=document.getElementById('toast');
-  el.textContent=msg;el.classList.add('show');
-  setTimeout(()=>el.classList.remove('show'),2600);
-}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600);}
 
 function showTab(t){
   ['projects','setup','data','dash','cf'].forEach((s,i)=>{
@@ -341,6 +358,10 @@ function renderProjList(){
 function newProject(){
   const p={name:'',contractValue:0,bac:1000,duration:12,costRate:75,planned:[],actuals:[]};
   projects.push(p);activeIdx=projects.length-1;state=p;
+  ['proj-name','contract-value','bac','duration','cost-rate'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.value={name:'',contractValue:0,bac:1000,duration:12,costRate:75}[id.replace('-','')]??{  'proj-name':'','contract-value':0,'bac':1000,'duration':12,'cost-rate':75}[id];
+  });
   document.getElementById('proj-name').value='';
   document.getElementById('contract-value').value=0;
   document.getElementById('bac').value=1000;
@@ -361,6 +382,7 @@ function openProject(i){
   buildScurveInputs();
   document.querySelectorAll('#scurve-inputs input').forEach((inp,j)=>{if(state.planned[j]!=null){inp.value=state.planned[j];updateBar(inp,j);}});
   document.getElementById('header-proj').textContent=state.name||'Unnamed';
+  document.getElementById('cf-labour-rate').value=state.costRate||75;
   buildDataTable();renderProjList();
   if((state.actuals||[]).some(a=>a.pct!=null)) calcAndShow(); else showTab('data');
 }
@@ -370,7 +392,7 @@ function deleteProject(i){
   projects.splice(i,1);
   if(activeIdx===i){activeIdx=-1;state={name:'',contractValue:0,bac:1000,duration:12,costRate:75,planned:[],actuals:[]};document.getElementById('header-proj').textContent='No project open';}
   else if(activeIdx>i) activeIdx--;
-  renderProjList();toast('Project deleted');
+  renderProjList();toast('Deleted');
 }
 
 function buildScurveInputs(){
@@ -465,20 +487,24 @@ function calcAndShow(){
 function renderKPIs(d){
   const fmt=v=>v.toLocaleString(undefined,{maximumFractionDigits:1}),fi=v=>v!=null?v.toFixed(2):'—',sg=v=>v>=0?'+':'';
   const items=[
-    {l:'EV',v:fmt(d.curEV)+' h',c:'neutral',border:'#378ADD'},
-    {l:'PV',v:fmt(d.curPV)+' h',c:'neutral',border:'#378ADD'},
-    {l:'AC',v:fmt(d.curAC)+' h',c:'neutral',border:'#D85A30'},
-    {l:'CPI',v:fi(d.curCPI),c:d.curCPI>=1?'good':'bad',border:d.curCPI>=1?'#1D9E75':'#D94F4F'},
-    {l:'SPI',v:fi(d.curSPI),c:d.curSPI>=1?'good':'bad',border:d.curSPI>=1?'#1D9E75':'#D94F4F'},
-    {l:'CV',v:sg(d.cv)+fmt(d.cv)+' h',c:d.cv>=0?'good':'bad',border:d.cv>=0?'#1D9E75':'#D94F4F'},
-    {l:'SV',v:sg(d.sv)+fmt(d.sv)+' h',c:d.sv>=0?'good':'bad',border:d.sv>=0?'#1D9E75':'#D94F4F'},
-    {l:'EAC',v:fmt(d.eac)+' h',c:'neutral',border:'#BA7517'},
-    {l:'VAC',v:sg(d.vac)+fmt(d.vac)+' h',c:d.vac>=0?'good':'bad',border:d.vac>=0?'#1D9E75':'#D94F4F'},
-    {l:'ETC',v:fmt(d.etc)+' h',c:'neutral',border:'#888780'},
-    {l:'BAC',v:fmt(d.bac)+' h',c:'neutral',border:'#888780'},
-    {l:'Overrun',v:d.vac<0?fmt(Math.abs(d.vac))+' h':'On budget',c:d.vac<0?'bad':'good',border:d.vac<0?'#D94F4F':'#1D9E75'},
+    {key:'EV',v:fmt(d.curEV)+' h',c:'neutral',b:'#378ADD'},
+    {key:'PV',v:fmt(d.curPV)+' h',c:'neutral',b:'#378ADD'},
+    {key:'AC',v:fmt(d.curAC)+' h',c:'neutral',b:'#D85A30'},
+    {key:'CPI',v:fi(d.curCPI),c:d.curCPI>=1?'good':'bad',b:d.curCPI>=1?'#1D9E75':'#D94F4F'},
+    {key:'SPI',v:fi(d.curSPI),c:d.curSPI>=1?'good':'bad',b:d.curSPI>=1?'#1D9E75':'#D94F4F'},
+    {key:'CV',v:sg(d.cv)+fmt(d.cv)+' h',c:d.cv>=0?'good':'bad',b:d.cv>=0?'#1D9E75':'#D94F4F'},
+    {key:'SV',v:sg(d.sv)+fmt(d.sv)+' h',c:d.sv>=0?'good':'bad',b:d.sv>=0?'#1D9E75':'#D94F4F'},
+    {key:'EAC',v:fmt(d.eac)+' h',c:'neutral',b:'#BA7517'},
+    {key:'VAC',v:sg(d.vac)+fmt(d.vac)+' h',c:d.vac>=0?'good':'bad',b:d.vac>=0?'#1D9E75':'#D94F4F'},
+    {key:'ETC',v:fmt(d.etc)+' h',c:'neutral',b:'#888780'},
+    {key:'BAC',v:fmt(d.bac)+' h',c:'neutral',b:'#888780'},
+    {key:'Overrun',v:d.vac<0?fmt(Math.abs(d.vac))+' h':'On budget',c:d.vac<0?'bad':'good',b:d.vac<0?'#D94F4F':'#1D9E75',noTip:true},
   ];
-  document.getElementById('kpi-grid').innerHTML=items.map(it=>`<div class="metric" style="border-left-color:${it.border}"><div class="metric-label">${it.l}</div><div class="metric-value ${it.c}">${it.v}</div></div>`).join('');
+  document.getElementById('kpi-grid').innerHTML=items.map(it=>`
+    <div class="metric" style="border-left-color:${it.b}">
+      <div class="metric-label">${it.key}${!it.noTip&&ABBREV[it.key]?' '+tipHTML(it.key):''}</div>
+      <div class="metric-value ${it.c}">${it.v}</div>
+    </div>`).join('');
 }
 
 function renderBadges(d){
@@ -523,9 +549,8 @@ function renderDetail(labels,pv,ev,ac,sv,cv,spi,cpi){
 // ---- CASHFLOW ----
 function buildCashflow(){
   if(!state.name){alert('Open a project first.');return;}
-  const cv=state.contractValue||0;
-  const bac=state.bac||1000;
-  const labourRate=+document.getElementById('cf-labour-rate').value||state.costRate||75;
+  const cv=state.contractValue||0,bac=state.bac||1000;
+  const labourRate=+document.getElementById('cf-labour-rate').value||75;
   const totalMaterial=+document.getElementById('cf-material').value||0;
   const matDist=document.getElementById('cf-mat-dist').value;
   const dur=state.duration||12;
@@ -534,23 +559,16 @@ function buildCashflow(){
   const retPct=(+document.getElementById('cf-retention').value||0)/100;
   const retRelease=+document.getElementById('cf-ret-release').value||0;
 
-  // monthly incremental progress
   const monthlyPcts=[];
   for(let i=0;i<dur;i++){
     const cum=planned[i]||0,prev=i>0?(planned[i-1]||0):0;
     monthlyPcts.push(Math.max(0,cum-prev));
   }
 
-  // material distribution
   const matPerMonth=[];
-  if(matDist==='linear'){
-    for(let i=0;i<dur;i++) matPerMonth.push(totalMaterial/dur);
-  } else if(matDist==='early'){
-    const half=Math.ceil(dur/2);
-    for(let i=0;i<dur;i++) matPerMonth.push(i<half?(totalMaterial*0.6/half):(totalMaterial*0.4/Math.max(1,dur-half)));
-  } else {
-    for(let i=0;i<dur;i++) matPerMonth.push(totalMaterial*(monthlyPcts[i]/100));
-  }
+  if(matDist==='linear') for(let i=0;i<dur;i++) matPerMonth.push(totalMaterial/dur);
+  else if(matDist==='early'){const half=Math.ceil(dur/2);for(let i=0;i<dur;i++) matPerMonth.push(i<half?(totalMaterial*0.6/half):(totalMaterial*0.4/Math.max(1,dur-half)));}
+  else for(let i=0;i<dur;i++) matPerMonth.push(totalMaterial*(monthlyPcts[i]/100));
 
   cfData=[];
   let cumNet=0,cumInvoiced=0,totalRetentionHeld=0;
@@ -560,36 +578,31 @@ function buildCashflow(){
     const idx=i-1;
     const mpct=i<=dur?monthlyPcts[idx]:0;
     const cumPct=i<=dur?(planned[idx]||0):100;
-
-    // invoice this month (based on monthly progress × contract)
     const invoiceGross=cv*(mpct/100);
     const retHeld=invoiceGross*retPct;
     const invoiceNet=invoiceGross-retHeld;
     totalRetentionHeld+=retHeld;
     cumInvoiced+=invoiceGross;
 
-    // cash actually received = net invoice from [payDelayMonths] ago
+    // Cash received = net invoice from payDelayMonths ago
     let cashReceived=0;
     const fromIdx=i-payDelayMonths-1;
     if(fromIdx>=0&&fromIdx<dur){
       const fmpct=monthlyPcts[fromIdx];
-      const fGross=cv*(fmpct/100);
-      cashReceived=fGross*(1-retPct);
+      cashReceived=cv*(fmpct/100)*(1-retPct);
     }
     if(retRelease>0&&i===retRelease) cashReceived+=totalRetentionHeld;
 
-    // costs
     const labourCost=(bac*(mpct/100))*labourRate;
     const matCost=i<=dur?(matPerMonth[idx]||0):0;
     const totalCost=labourCost+matCost;
-
     const monthlyNet=cashReceived-totalCost;
     cumNet+=monthlyNet;
 
     cfData.push({month:i,mpct:+mpct.toFixed(1),cumPct,invoiceGross:+invoiceGross.toFixed(0),retHeld:+retHeld.toFixed(0),invoiceNet:+invoiceNet.toFixed(0),cashReceived:+cashReceived.toFixed(0),labourCost:+labourCost.toFixed(0),matCost:+matCost.toFixed(0),totalCost:+totalCost.toFixed(0),monthlyNet:+monthlyNet.toFixed(0),cumNet:+cumNet.toFixed(0),cumInvoiced:+cumInvoiced.toFixed(0)});
   }
 
-  renderCfKPIs();renderCfChart();renderCfTables();
+  renderCfKPIs();renderCfChart();renderCfTables();renderClientScurve();
   document.getElementById('cf-results').style.display='block';
 }
 
@@ -598,16 +611,18 @@ function renderCfKPIs(){
   const totalCost=cfData.reduce((s,r)=>s+r.totalCost,0);
   const minCum=Math.min(...cfData.map(r=>r.cumNet));
   const maxCum=Math.max(...cfData.map(r=>r.cumNet));
-  const peakNeg=cfData.filter(r=>r.cumNet<0);
+  const peakNegIdx=cfData.findIndex(r=>r.cumNet===minCum);
   const fmtD=v=>'$'+Math.abs(v).toLocaleString(undefined,{maximumFractionDigits:0});
   document.getElementById('cf-kpis').innerHTML=[
-    {l:'Total revenue received',v:'$'+totalRec.toLocaleString(undefined,{maximumFractionDigits:0}),c:'neutral',border:'#378ADD'},
-    {l:'Total cost',v:'$'+totalCost.toLocaleString(undefined,{maximumFractionDigits:0}),c:'neutral',border:'#D85A30'},
-    {l:'Net margin',v:'$'+(totalRec-totalCost).toLocaleString(undefined,{maximumFractionDigits:0}),c:(totalRec-totalCost)>=0?'good':'bad',border:(totalRec-totalCost)>=0?'#1D9E75':'#D94F4F'},
-    {l:'Peak overdraft',v:minCum<0?fmtD(minCum)+' deficit':'None',c:minCum<0?'bad':'good',border:minCum<0?'#D94F4F':'#1D9E75'},
-    {l:'Peak surplus',v:fmtD(maxCum),c:'good',border:'#1D9E75'},
-    {l:'Financing needed',v:peakNeg.length?fmtD(minCum)+' (M'+peakNeg[0].month+')':'None',c:peakNeg.length?'bad':'good',border:peakNeg.length?'#D94F4F':'#1D9E75'},
-  ].map(it=>`<div class="metric" style="border-left-color:${it.border}"><div class="metric-label">${it.l}</div><div class="metric-value ${it.c}">${it.v}</div></div>`).join('');
+    {l:'Total revenue received',v:'$'+totalRec.toLocaleString(undefined,{maximumFractionDigits:0}),c:'neutral',b:'#378ADD'},
+    {l:'Total cost',v:'$'+totalCost.toLocaleString(undefined,{maximumFractionDigits:0}),c:'neutral',b:'#D85A30'},
+    {l:'Net margin',v:'$'+(totalRec-totalCost).toLocaleString(undefined,{maximumFractionDigits:0}),c:(totalRec-totalCost)>=0?'good':'bad',b:(totalRec-totalCost)>=0?'#1D9E75':'#D94F4F'},
+    {l:'Peak overdraft',v:minCum<0?fmtD(minCum)+' deficit':'None',c:minCum<0?'bad':'good',b:minCum<0?'#D94F4F':'#1D9E75',tip:'Largest negative cumulative cash position — max cash you need to fund yourself before client payments catch up'},
+    {l:'Peak surplus',v:fmtD(maxCum),c:'good',b:'#1D9E75'},
+    {l:'Financing needed',v:minCum<0?fmtD(minCum)+' (M'+(peakNegIdx+1)+')':'None',c:minCum<0?'bad':'good',b:minCum<0?'#D94F4F':'#1D9E75',tip:'Maximum financing required = peak cumulative cash deficit. Occurs at the month shown. This is the amount of working capital or credit you need to bridge the gap between spending and receiving payment.'},
+  ].map(it=>`<div class="metric" style="border-left-color:${it.b}${it.tip?';cursor:help':''}">
+    <div class="metric-label">${it.l}${it.tip?` <span class="tip-wrap"><span class="tip-icon">?</span><span class="tip-box">${it.tip}</span></span>`:''}
+    </div><div class="metric-value ${it.c}">${it.v}</div></div>`).join('');
 }
 
 function renderCfChart(){
@@ -616,19 +631,35 @@ function renderCfChart(){
   const gc='rgba(0,0,0,0.06)',f={size:11},tk={font:f,autoSkip:false,maxRotation:0};
   cfChart=new Chart(document.getElementById('cfChart'),{
     data:{labels,datasets:[
-      {type:'bar',data:cfData.map(r=>r.cashReceived),backgroundColor:'rgba(29,158,117,.65)',borderRadius:4,label:'Revenue received',yAxisID:'y'},
-      {type:'bar',data:cfData.map(r=>-r.totalCost),backgroundColor:'rgba(216,90,48,.65)',borderRadius:4,label:'Cost outflow',yAxisID:'y'},
-      {type:'line',data:cfData.map(r=>r.cumNet),borderColor:'#378ADD',tension:.35,pointRadius:3,borderWidth:2,label:'Cumulative net',yAxisID:'y'},
+      {type:'bar',data:cfData.map(r=>r.cashReceived),backgroundColor:'rgba(29,158,117,.65)',borderRadius:4,yAxisID:'y'},
+      {type:'bar',data:cfData.map(r=>-r.totalCost),backgroundColor:'rgba(216,90,48,.65)',borderRadius:4,yAxisID:'y'},
+      {type:'line',data:cfData.map(r=>r.cumNet),borderColor:'#378ADD',tension:.35,pointRadius:3,borderWidth:2,yAxisID:'y'},
     ]},
     options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:tk,grid:{color:gc}},y:{ticks:{font:f,callback:v=>'$'+v.toLocaleString()},grid:{color:gc}}}}
+  });
+}
+
+function renderClientScurve(){
+  dc(clientScurveChart);
+  const clientRows=cfData.filter(r=>r.month<=state.duration);
+  const labels=clientRows.map(r=>'M'+r.month);
+  const gc='rgba(0,0,0,0.06)',f={size:11},tk={font:f,autoSkip:false,maxRotation:0};
+  clientScurveChart=new Chart(document.getElementById('clientScurveChart'),{
+    data:{labels,datasets:[
+      {type:'line',data:clientRows.map(r=>r.cumPct),borderColor:'#378ADD',backgroundColor:'rgba(55,138,221,0.07)',tension:.35,pointRadius:3,borderWidth:2,fill:true,yAxisID:'pct',label:'Cumulative progress %'},
+      {type:'line',data:clientRows.map(r=>r.cumInvoiced),borderColor:'#1D9E75',backgroundColor:'rgba(29,158,117,0.07)',tension:.35,pointRadius:3,borderWidth:2,fill:true,yAxisID:'usd',label:'Cumulative invoiced'},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{
+      x:{ticks:tk,grid:{color:gc}},
+      pct:{type:'linear',position:'left',min:0,max:100,ticks:{font:f,callback:v=>v+'%'},grid:{color:gc},title:{display:true,text:'Progress %',font:f,color:'#378ADD'}},
+      usd:{type:'linear',position:'right',ticks:{font:f,callback:v=>'$'+v.toLocaleString()},grid:{drawOnChartArea:false},title:{display:true,text:'Invoiced ($)',font:f,color:'#1D9E75'}},
+    }}
   });
 }
 
 function renderCfTables(){
   const fmtD=v=>'$'+v.toLocaleString(undefined,{maximumFractionDigits:0});
   const cs=v=>v>=0?'color:#1D9E75':'color:#D94F4F';
-
-  // Internal
   document.getElementById('cf-tbody-internal').innerHTML=cfData.map(r=>`<tr>
     <td><strong>M${r.month}</strong></td>
     <td class="num">${r.mpct}%</td>
@@ -642,7 +673,6 @@ function renderCfTables(){
     <td class="num" style="${cs(r.cumNet)}">${(r.cumNet>=0?'+':'')+fmtD(r.cumNet)}</td>
   </tr>`).join('');
 
-  // Client
   let cumClientInv=0;
   document.getElementById('cf-tbody-client').innerHTML=cfData.filter(r=>r.month<=state.duration).map(r=>{
     cumClientInv+=r.invoiceGross;
@@ -658,44 +688,38 @@ function renderCfTables(){
   }).join('');
 }
 
-// ---- FILE SAVE / LOAD ----
+// ---- FILE SAVE/LOAD ----
 function getTimestamp(){
   const n=new Date();
   const d=String(n.getDate()).padStart(2,'0')+String(n.getMonth()+1).padStart(2,'0')+n.getFullYear();
   const t=String(n.getHours()).padStart(2,'0')+String(n.getMinutes()).padStart(2,'0')+String(n.getSeconds()).padStart(2,'0');
   return d+'-'+t;
 }
-
 function downloadEVM(data,filename){
   const payload={_magic:FILE_MAGIC,_version:1,_saved:new Date().toISOString(),...data};
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
-
 function saveProjectFile(){
   if(!state.name){alert('Set up the project first.');return;}
   state.actuals=readActuals();
   if(activeIdx>=0) projects[activeIdx]=state;
-  const ts=getTimestamp();
-  downloadEVM(state,state.name.replace(/[^a-z0-9]/gi,'_')+'_'+ts+'.evm');
+  downloadEVM(state,state.name.replace(/[^a-z0-9]/gi,'_')+'_'+getTimestamp()+'.evm');
   toast('Saved to Downloads folder');
 }
-
 function saveOneFile(i){
   const p=projects[i];
-  const ts=getTimestamp();
-  downloadEVM(p,p.name.replace(/[^a-z0-9]/gi,'_')+'_'+ts+'.evm');
+  downloadEVM(p,p.name.replace(/[^a-z0-9]/gi,'_')+'_'+getTimestamp()+'.evm');
   toast('Saved: '+p.name);
 }
-
 function loadFromFile(evt){
   const file=evt.target.files[0];if(!file)return;
   const reader=new FileReader();
   reader.onload=e=>{
     try{
       const raw=JSON.parse(e.target.result);
-      if(raw._magic!==FILE_MAGIC) throw new Error('This file was not created by EVM Dashboard. Please load a valid .evm file.');
+      if(raw._magic!==FILE_MAGIC) throw new Error('This file was not created by EVM Dashboard.\nPlease load a valid .evm file.');
       const{_magic,_version,_saved,...p}=raw;
       if(!p.name||!p.bac) throw new Error('File is missing required project fields.');
       const exists=projects.findIndex(x=>x.name===p.name);
@@ -707,11 +731,29 @@ function loadFromFile(evt){
       if((state.actuals||[]).some(a=>a.pct!=null)) calcAndShow(); else showTab('data');
     }catch(err){alert('Cannot open file:\n\n'+err.message);}
   };
-  reader.readAsText(file);
-  evt.target.value='';
+  reader.readAsText(file);evt.target.value='';
 }
 
 // ---- PDF ----
+function pdfHeader(doc,title,sub){
+  doc.setFillColor(24,95,165);doc.rect(0,0,doc.internal.pageSize.getWidth(),18,'F');
+  doc.setFontSize(13);doc.setFont('helvetica','bold');doc.setTextColor(255);doc.text(title,14,11);
+  doc.setFontSize(8);doc.setFont('helvetica','normal');doc.setTextColor(200,220,255);doc.text(sub,14,16);
+  doc.setTextColor(0);
+}
+function tableStyle(){return{styles:{fontSize:8},headStyles:{fillColor:[24,95,165],textColor:255,fontStyle:'bold'},alternateRowStyles:{fillColor:[244,248,253]},margin:{left:14,right:14}};}
+
+function addAbbrPage(doc){
+  doc.addPage();
+  pdfHeader(doc,'Abbreviations & definitions','EVM Dashboard reference');
+  doc.setFontSize(9);doc.setFont('helvetica','normal');doc.setTextColor(0);
+  doc.autoTable({startY:26,head:[['Abbreviation','Full name','Definition']],
+    body:ABBREV_LIST.map(a=>a),
+    ...tableStyle(),
+    columnStyles:{0:{fontStyle:'bold',cellWidth:22},1:{cellWidth:50},2:{}},
+  });
+}
+
 function exportDataPDF(){
   const{jsPDF}=window.jspdf;
   const doc=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
@@ -721,7 +763,7 @@ function exportDataPDF(){
     const a=(state.actuals||[])[i]||{pct:null,ac:null};
     body.push([`Month ${i+1}`,state.planned[i]+'%',a.pct!=null?a.pct+'%':'—',a.ac!=null?a.ac:'—',a.pct!=null?((a.pct/100)*state.bac).toFixed(1):'—']);
   }
-  doc.autoTable({startY:28,head:[['Month','Planned % (cum)','Physical % (cum)','Actual hrs (cum)','EV (hrs)']],body,...tableStyle()});
+  doc.autoTable({startY:26,head:[['Month','Planned % (cum)','Physical % (cum)','Actual hrs (cum)','EV (hrs)']],body,...tableStyle()});
   doc.save(state.name.replace(/[^a-z0-9]/gi,'_')+'_data.pdf');
 }
 
@@ -733,16 +775,15 @@ function exportDashPDF(){
   const doc=new jsPDF({unit:'mm',format:'a4'});
   const pw=doc.internal.pageSize.getWidth()-28;
   pdfHeader(doc,`${state.name} — EVM Dashboard`,`BAC: ${state.bac} hrs  |  Exported ${new Date().toLocaleDateString()}`);
-  doc.setFontSize(9);doc.setFont('helvetica','bold');doc.setTextColor(24,95,165);doc.text('Key performance indicators',14,30);doc.setTextColor(0);
-  doc.autoTable({startY:34,body:[
+  doc.setFontSize(9);doc.setFont('helvetica','bold');doc.setTextColor(24,95,165);doc.text('Key performance indicators',14,26);doc.setTextColor(0);
+  doc.autoTable({startY:30,body:[
     ['EV',fmt(d.curEV)+' h','PV',fmt(d.curPV)+' h','AC',fmt(d.curAC)+' h'],
     ['CPI',fi(d.curCPI),'SPI',fi(d.curSPI),'BAC',fmt(d.bac)+' h'],
     ['CV',sg(d.cv)+fmt(d.cv)+' h','SV',sg(d.sv)+fmt(d.sv)+' h','EAC',fmt(d.eac)+' h'],
     ['VAC',sg(d.vac)+fmt(d.vac)+' h','ETC',fmt(d.etc)+' h','',''],
-  ],styles:{fontSize:9},columnStyles:{0:{fontStyle:'bold'},2:{fontStyle:'bold'},4:{fontStyle:'bold'}},theme:'grid'});
+  ],styles:{fontSize:9},columnStyles:{0:{fontStyle:'bold'},2:{fontStyle:'bold'},4:{fontStyle:'bold'}},theme:'grid',margin:{left:14,right:14}});
   let y=doc.lastAutoTable.finalY+6;
-  const charts=[{c:evChart,t:'Earned value S-curve',h:52},{c:indexChart,t:'Performance indices (CPI & SPI)',h:42},{c:varChart,t:'Variance (CV & SV)',h:42}];
-  for(const{c,t,h} of charts){
+  for(const{c,t,h} of [{c:evChart,t:'Earned value S-curve',h:52},{c:indexChart,t:'Performance indices (CPI & SPI)',h:42},{c:varChart,t:'Variance (CV & SV)',h:42}]){
     if(!c)continue;
     if(y>220){doc.addPage();y=14;}
     doc.setFontSize(9);doc.setFont('helvetica','bold');doc.setTextColor(24,95,165);doc.text(t,14,y+4);doc.setTextColor(0);
@@ -754,6 +795,7 @@ function exportDashPDF(){
     body:lastCalc.labels.map((l,i)=>[l,lastCalc.pv[i]?.toFixed(1),lastCalc.ev[i]?.toFixed(1),lastCalc.ac[i]?.toFixed(1),
       (lastCalc.sv[i]>=0?'+':'')+lastCalc.sv[i]?.toFixed(1),(lastCalc.cv[i]>=0?'+':'')+lastCalc.cv[i]?.toFixed(1),
       lastCalc.spi[i]?.toFixed(2),lastCalc.cpi[i]?.toFixed(2)]),...tableStyle()});
+  addAbbrPage(doc);
   doc.save(state.name.replace(/[^a-z0-9]/gi,'_')+'_dashboard.pdf');
 }
 
@@ -763,30 +805,22 @@ function exportCfPDF(type){
   const isClient=type==='client';
   const doc=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
   const pw=doc.internal.pageSize.getWidth()-28;
-  pdfHeader(doc,`${state.name} — ${isClient?'Client Invoice Report':'Internal Cashflow Report'}`,
+  pdfHeader(doc,`${state.name} — ${isClient?'Project Forecasted Cashflow':'Internal Cashflow Report'}`,
     `Contract: $${(state.contractValue||0).toLocaleString()}  |  Exported ${new Date().toLocaleDateString()}`);
-  if(!isClient&&cfChart) doc.addImage(cfChart.canvas.toDataURL('image/png'),'PNG',14,26,pw,55);
-  const startY=(!isClient&&cfChart)?86:28;
-  const fmtD=v=>'$'+Math.abs(v).toLocaleString(undefined,{maximumFractionDigits:0});
-  const sg=v=>v>=0?'+':'-';
+  const fmtD=v=>'$'+Math.abs(v).toLocaleString(undefined,{maximumFractionDigits:0}),sg=v=>v>=0?'+':'-';
   if(isClient){
-    let cumInv=0;
+    if(clientScurveChart) doc.addImage(clientScurveChart.canvas.toDataURL('image/png'),'PNG',14,22,pw,55);
+    let cumInv=0,startY=clientScurveChart?82:26;
     doc.autoTable({startY,head:[['Month','Monthly progress %','Cumulative %','Monthly invoice','Retention held','Net amount due','Cumulative invoiced']],
       body:cfData.filter(r=>r.month<=state.duration).map(r=>{cumInv+=r.invoiceGross;return['M'+r.month,r.mpct+'%',r.cumPct+'%',fmtD(r.invoiceGross),fmtD(r.retHeld),fmtD(r.invoiceNet),fmtD(cumInv)];}),...tableStyle()});
   } else {
+    if(cfChart) doc.addImage(cfChart.canvas.toDataURL('image/png'),'PNG',14,22,pw,55);
+    const startY=cfChart?82:26;
     doc.autoTable({startY,head:[['Month','Progress %','Invoice','Retention','Cash received','Labour','Material','Total cost','Monthly net','Cum. net']],
       body:cfData.map(r=>['M'+r.month,r.mpct+'%',fmtD(r.invoiceGross),fmtD(r.retHeld),fmtD(r.cashReceived),fmtD(r.labourCost),fmtD(r.matCost),fmtD(r.totalCost),sg(r.monthlyNet)+fmtD(r.monthlyNet),sg(r.cumNet)+fmtD(r.cumNet)]),...tableStyle()});
   }
-  doc.save(state.name.replace(/[^a-z0-9]/gi,'_')+'_'+(isClient?'client_invoice':'internal_cashflow')+'.pdf');
+  doc.save(state.name.replace(/[^a-z0-9]/gi,'_')+'_'+(isClient?'client_cashflow':'internal_cashflow')+'.pdf');
 }
-
-function pdfHeader(doc,title,sub){
-  doc.setFillColor(24,95,165);doc.rect(0,0,doc.internal.pageSize.getWidth(),18,'F');
-  doc.setFontSize(13);doc.setFont('helvetica','bold');doc.setTextColor(255);doc.text(title,14,11);
-  doc.setFontSize(8);doc.setFont('helvetica','normal');doc.setTextColor(200,220,255);doc.text(sub,14,16);
-  doc.setTextColor(0);
-}
-function tableStyle(){return{styles:{fontSize:8},headStyles:{fillColor:[24,95,165],textColor:255,fontStyle:'bold'},alternateRowStyles:{fillColor:[244,248,253]},margin:{left:14,right:14}};}
 
 buildScurveInputs();
 showTab('projects');
